@@ -56,11 +56,9 @@ test-results/
 *.pid
 coverage/
 
-# Local reference archives and private presentation/test material.
-# Team-facing product/architecture context is maintained under docs/.
-/Linkly复刻设计/
+# Private local archives and presentation/test material.
+# docs/, Linkly复刻设计/ and Linkly需求分析/ are versioned documentation.
 /Linkly官方文档/
-/Linkly需求分析/
 /宣讲材料/
 /测试用资料文件夹/
 /linkly-bs/01交付与验收报告.md

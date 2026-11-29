@@ -1,0 +1,933 @@
+{
+  "open_binary": {
+    "_meta": {
+      "provenance": {
+        "untrusted_content": true,
+        "source": "analysis_target"
+      }
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"result\":{\"path\":\"/private/tmp/linkly-rea-check.Rmohcr/linkly-ai-desktop-v3\",\"sha256\":\"43664014eb64f7a4b1d4e0ecfa57018d09a3dd5e81db32f1098f7f26e72bee73\",\"kind\":\"executable\",\"format\":\"mach-o\",\"architecture\":\"arm64\"}}"
+      }
+    ],
+    "structuredContent": {
+      "result": {
+        "path": "/private/tmp/linkly-rea-check.Rmohcr/linkly-ai-desktop-v3",
+        "sha256": "43664014eb64f7a4b1d4e0ecfa57018d09a3dd5e81db32f1098f7f26e72bee73",
+        "kind": "executable",
+        "format": "mach-o",
+        "architecture": "arm64"
+      }
+    }
+  },
+  "rank_fusion": {
+    "_meta": {
+      "provenance": {
+        "untrusted_content": true,
+        "source": "analysis_target"
+      }
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"evidence_id\":\"ev_2a27f9f52425793c784773cb47c9d555c2a1469e357d4ce4c7bb2018f0803f73\",\"subject\":{\"name\":\"linkly-ai-desktop-v3\",\"digest\":{\"sha256\":\"43664014eb64f7a4b1d4e0ecfa57018d09a3dd5e81db32f1098f7f26e72bee73\"},\"local_path\":\"/private/tmp/linkly-rea-check.Rmohcr/linkly-ai-desktop-v3\",\"format\":\"mach-o\",\"architecture\":\"arm64\"},\"provider\":{\"id\":\"rea-analysis-view\",\"name\":\"REA analysis view projection\",\"version\":\"1\"},\"analysis_profile\":null,\"predicate_type\":\"rea.analysis-view\",\"operation\":\"inspect_analysis_view\",\"parameters\":{\"parent_evidence_id\":\"ev_9c4fe00265e02f1e60dd132bf5a5e67f73c58ac3f39fd3c885d64d9b02dcadce\",\"view\":{\"kind\":\"summary\"}},\"raw_result\":null,\"normalized_result\":{\"kind\":\"summary\",\"view\":{\"kind\":\"summary\"},\"parent_evidence_id\":\"ev_9c4fe00265e02f1e60dd132bf5a5e67f73c58ac3f39fd3c885d64d9b02dcadce\",\"parent_operation\":\"analyze_function\",\"parent_digest\":\"9c4fe00265e02f1e60dd132bf5a5e67f73c58ac3f39fd3c885d64d9b02dcadce\",\"view_digest\":\"ace39b37443263645cf3b7fe26979fd1dc923f4821ab6a9234e0bdd15d6ae5e5\",\"artifact\":{\"path\":\"/private/tmp/linkly-rea-check.Rmohcr/linkly-ai-desktop-v3\",\"sha256\":\"43664014eb64f7a4b1d4e0ecfa57018d09a3dd5e81db32f1098f7f26e72bee73\"},\"coverage\":{\"status\":\"complete-within-view\",\"examined\":1,\"total\":1,\"next_offset\":null,\"exhausted\":true},\"limitations\":[\"Hopper's public Python API does not expose equivalent external or thunk classification in this dossier.\",\"Native CallReference classifications are observed where available; detailed reference flags remain unknown.\",\"Native calls without resolved target addresses are not represented as edges; enumeration beyond reported CallReference objects is unknown.\",\"Pseudocode and assembly are provider-specific representations, not original source.\",\"REA loaded a verified thin Mach-O image prepared from the original source. Identity and file offsets refer to the original file. The owned temporary image and its Hopper document close together, including on MCP shutdown.\",\"Reported string encodings are inferred from typed bytes and native display; the original source's intended encoding is unknown.\",\"Results depend on Hopper's completed static analysis.\",\"String values cover native typed objects. Hopper may split long literals into adjacent unterminated fragments; string searches match each object independently.\",\"Undecodable typed objects retain native display text with an explicit decoding unknown; these values do not establish decoded source literals.\"],\"unknowns\":[\"native_api was not recorded\",\"native_value_flow was not recorded\",\"swift_string_literal_omissions not recorded\",\"swift_string_literals not recorded\"],\"procedure_address\":\"0x1009da334\",\"summary\":{\"procedure\":{\"name\":\"__ZN24linkly_ai_desktop_v3_lib6search6hybrid8fuse_rrf17h803e6ed5a152c01bE\",\"address\":\"0x1009da334\"},\"pseudocode\":{\"available\":true,\"code_units\":83474},\"value_flow\":{\"available\":false,\"truncated\":false},\"facet_availability\":{\"pseudocode\":{\"available\":true},\"assembly\":{\"available\":true},\"comments\":{\"available\":true},\"callers\":{\"available\":true},\"callees\":{\"available\":true},\"references\":{\"available\":true},\"strings_names\":{\"available\":true},\"cfg\":{\"available\":true}},\"counts\":{\"assembly\":527,\"basic_blocks\":94,\"comments\":0,\"callers\":1,\"callees\":11,\"incoming_references\":1,\"outgoing_references\":95,\"unresolved_calls\":0,\"referenced_strings\":0,\"referenced_names\":22,\"swift_string_literals\":null,\"swift_string_literal_omissions\":null,\"value_flow_operations\":null,\"value_flow_def_use\":null,\"value_flow_effects\":null,\"value_flow_parameters\":null,\"value_flow_parameter_uses\":null},\"limitation_count\":4}},\"confidence\":\"derived\",\"authority\":\"shipped-artifact\",\"environment\":null,\"limitations\":[\"Hopper's public Python API does not expose equivalent external or thunk classification in this dossier.\",\"Native CallReference classifications are observed where available; detailed reference flags remain unknown.\",\"Native calls without resolved target addresses are not represented as edges; enumeration beyond reported CallReference objects is unknown.\",\"Pseudocode and assembly are provider-specific representations, not original source.\",\"REA loaded a verified thin Mach-O image prepared from the original source. Identity and file offsets refer to the original file. The owned temporary image and its Hopper document close together, including on MCP shutdown.\",\"Reported string encodings are inferred from typed bytes and native display; the original source's intended encoding is unknown.\",\"Results depend on Hopper's completed static analysis.\",\"String values cover native typed objects. Hopper may split long literals into adjacent unterminated fragments; string searches match each object independently.\",\"Undecodable typed objects retain native display text with an explicit decoding unknown; these values do not establish decoded source literals.\"],\"relationship_coverage\":{\"status\":\"unknown\",\"reason\":\"Hopper caller reconciliation examined 1664 of 61771 procedures and retained 4176758 encoded bytes; the 4194304 byte reconciliation retention budget was reached. Forward and reverse API coverage and consistency during the live scan remain unknown. This release has no runtime override for the 524288 byte instruction, native-caller, and page allowances or the 4194304 byte retention budget. hopper.caller_scan_budget_ms does not raise them.\",\"limited_directions\":[\"callers\",\"callees\"]},\"locations\":[{\"kind\":\"artifact-path\",\"path\":\"/private/tmp/linkly-rea-check.Rmohcr/linkly-ai-desktop-v3\"},{\"kind\":\"address\",\"address\":\"0x1009da334\"}],\"evidence_links\":[\"ev_9c4fe00265e02f1e60dd132bf5a5e67f73c58ac3f39fd3c885d64d9b02dcadce\"]}"
+      }
+    ],
+    "structuredContent": {
+      "evidence_id": "ev_2a27f9f52425793c784773cb47c9d555c2a1469e357d4ce4c7bb2018f0803f73",
+      "subject": {
+        "name": "linkly-ai-desktop-v3",
+        "digest": {
+          "sha256": "43664014eb64f7a4b1d4e0ecfa57018d09a3dd5e81db32f1098f7f26e72bee73"
+        },
+        "local_path": "/private/tmp/linkly-rea-check.Rmohcr/linkly-ai-desktop-v3",
+        "format": "mach-o",
+        "architecture": "arm64"
+      },
+      "provider": {
+        "id": "rea-analysis-view",
+        "name": "REA analysis view projection",
+        "version": "1"
+      },
+      "analysis_profile": null,
+      "predicate_type": "rea.analysis-view",
+      "operation": "inspect_analysis_view",
+      "parameters": {
+        "parent_evidence_id": "ev_9c4fe00265e02f1e60dd132bf5a5e67f73c58ac3f39fd3c885d64d9b02dcadce",
+        "view": {
+          "kind": "summary"
+        }
+      },
+      "raw_result": null,
+      "normalized_result": {
+        "kind": "summary",
+        "view": {
+          "kind": "summary"
+        },
+        "parent_evidence_id": "ev_9c4fe00265e02f1e60dd132bf5a5e67f73c58ac3f39fd3c885d64d9b02dcadce",
+        "parent_operation": "analyze_function",
+        "parent_digest": "9c4fe00265e02f1e60dd132bf5a5e67f73c58ac3f39fd3c885d64d9b02dcadce",
+        "view_digest": "ace39b37443263645cf3b7fe26979fd1dc923f4821ab6a9234e0bdd15d6ae5e5",
+        "artifact": {
+          "path": "/private/tmp/linkly-rea-check.Rmohcr/linkly-ai-desktop-v3",
+          "sha256": "43664014eb64f7a4b1d4e0ecfa57018d09a3dd5e81db32f1098f7f26e72bee73"
+        },
+        "coverage": {
+          "status": "complete-within-view",
+          "examined": 1,
+          "total": 1,
+          "next_offset": null,
+          "exhausted": true
+        },
+        "limitations": [
+          "Hopper's public Python API does not expose equivalent external or thunk classification in this dossier.",
+          "Native CallReference classifications are observed where available; detailed reference flags remain unknown.",
+          "Native calls without resolved target addresses are not represented as edges; enumeration beyond reported CallReference objects is unknown.",
+          "Pseudocode and assembly are provider-specific representations, not original source.",
+          "REA loaded a verified thin Mach-O image prepared from the original source. Identity and file offsets refer to the original file. The owned temporary image and its Hopper document close together, including on MCP shutdown.",
+          "Reported string encodings are inferred from typed bytes and native display; the original source's intended encoding is unknown.",
+          "Results depend on Hopper's completed static analysis.",
+          "String values cover native typed objects. Hopper may split long literals into adjacent unterminated fragments; string searches match each object independently.",
+          "Undecodable typed objects retain native display text with an explicit decoding unknown; these values do not establish decoded source literals."
+        ],
+        "unknowns": [
+          "native_api was not recorded",
+          "native_value_flow was not recorded",
+          "swift_string_literal_omissions not recorded",
+          "swift_string_literals not recorded"
+        ],
+        "procedure_address": "0x1009da334",
+        "summary": {
+          "procedure": {
+            "name": "__ZN24linkly_ai_desktop_v3_lib6search6hybrid8fuse_rrf17h803e6ed5a152c01bE",
+            "address": "0x1009da334"
+          },
+          "pseudocode": {
+            "available": true,
+            "code_units": 83474
+          },
+          "value_flow": {
+            "available": false,
+            "truncated": false
+          },
+          "facet_availability": {
+            "pseudocode": {
+              "available": true
+            },
+            "assembly": {
+              "available": true
+            },
+            "comments": {
+              "available": true
+            },
+            "callers": {
+              "available": true
+            },
+            "callees": {
+              "available": true
+            },
+            "references": {
+              "available": true
+            },
+            "strings_names": {
+              "available": true
+            },
+            "cfg": {
+              "available": true
+            }
+          },
+          "counts": {
+            "assembly": 527,
+            "basic_blocks": 94,
+            "comments": 0,
+            "callers": 1,
+            "callees": 11,
+            "incoming_references": 1,
+            "outgoing_references": 95,
+            "unresolved_calls": 0,
+            "referenced_strings": 0,
+            "referenced_names": 22,
+            "swift_string_literals": null,
+            "swift_string_literal_omissions": null,
+            "value_flow_operations": null,
+            "value_flow_def_use": null,
+            "value_flow_effects": null,
+            "value_flow_parameters": null,
+            "value_flow_parameter_uses": null
+          },
+          "limitation_count": 4
+        }
+      },
+      "confidence": "derived",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "Hopper's public Python API does not expose equivalent external or thunk classification in this dossier.",
+        "Native CallReference classifications are observed where available; detailed reference flags remain unknown.",
+        "Native calls without resolved target addresses are not represented as edges; enumeration beyond reported CallReference objects is unknown.",
+        "Pseudocode and assembly are provider-specific representations, not original source.",
+        "REA loaded a verified thin Mach-O image prepared from the original source. Identity and file offsets refer to the original file. The owned temporary image and its Hopper document close together, including on MCP shutdown.",
+        "Reported string encodings are inferred from typed bytes and native display; the original source's intended encoding is unknown.",
+        "Results depend on Hopper's completed static analysis.",
+        "String values cover native typed objects. Hopper may split long literals into adjacent unterminated fragments; string searches match each object independently.",
+        "Undecodable typed objects retain native display text with an explicit decoding unknown; these values do not establish decoded source literals."
+      ],
+      "relationship_coverage": {
+        "status": "unknown",
+        "reason": "Hopper caller reconciliation examined 1664 of 61771 procedures and retained 4176758 encoded bytes; the 4194304 byte reconciliation retention budget was reached. Forward and reverse API coverage and consistency during the live scan remain unknown. This release has no runtime override for the 524288 byte instruction, native-caller, and page allowances or the 4194304 byte retention budget. hopper.caller_scan_budget_ms does not raise them.",
+        "limited_directions": [
+          "callers",
+          "callees"
+        ]
+      },
+      "locations": [
+        {
+          "kind": "artifact-path",
+          "path": "/private/tmp/linkly-rea-check.Rmohcr/linkly-ai-desktop-v3"
+        },
+        {
+          "kind": "address",
+          "address": "0x1009da334"
+        }
+      ],
+      "evidence_links": [
+        "ev_9c4fe00265e02f1e60dd132bf5a5e67f73c58ac3f39fd3c885d64d9b02dcadce"
+      ]
+    }
+  },
+  "filename_write": {
+    "_meta": {
+      "provenance": {
+        "untrusted_content": true,
+        "source": "analysis_target"
+      }
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"evidence_id\":\"ev_8e05cebccc4065636d08d85bbbb1dc39755b8423aca26e5bf48912da35cd3dd3\",\"subject\":{\"name\":\"linkly-ai-desktop-v3\",\"digest\":{\"sha256\":\"43664014eb64f7a4b1d4e0ecfa57018d09a3dd5e81db32f1098f7f26e72bee73\"},\"local_path\":\"/private/tmp/linkly-rea-check.Rmohcr/linkly-ai-desktop-v3\",\"format\":\"mach-o\",\"architecture\":\"arm64\"},\"provider\":{\"id\":\"rea-analysis-view\",\"name\":\"REA analysis view projection\",\"version\":\"1\"},\"analysis_profile\":null,\"predicate_type\":\"rea.analysis-view\",\"operation\":\"inspect_analysis_view\",\"parameters\":{\"parent_evidence_id\":\"ev_b10e762d2c5de2df6db17faf78c39b1e40b571c7e973e7c146e948e65e396b7f\",\"view\":{\"kind\":\"summary\"}},\"raw_result\":null,\"normalized_result\":{\"kind\":\"summary\",\"view\":{\"kind\":\"summary\"},\"parent_evidence_id\":\"ev_b10e762d2c5de2df6db17faf78c39b1e40b571c7e973e7c146e948e65e396b7f\",\"parent_operation\":\"analyze_function\",\"parent_digest\":\"b10e762d2c5de2df6db17faf78c39b1e40b571c7e973e7c146e948e65e396b7f\",\"view_digest\":\"2b15c6b53596069df2c478750efc2707e2af8fa18e84217157943ad0d4ffd096\",\"artifact\":{\"path\":\"/private/tmp/linkly-rea-check.Rmohcr/linkly-ai-desktop-v3\",\"sha256\":\"43664014eb64f7a4b1d4e0ecfa57018d09a3dd5e81db32f1098f7f26e72bee73\"},\"coverage\":{\"status\":\"complete-within-view\",\"examined\":1,\"total\":1,\"next_offset\":null,\"exhausted\":true},\"limitations\":[\"Hopper's public Python API does not expose equivalent external or thunk classification in this dossier.\",\"Native CallReference classifications are observed where available; detailed reference flags remain unknown.\",\"Native calls without resolved target addresses are not represented as edges; enumeration beyond reported CallReference objects is unknown.\",\"Pseudocode and assembly are provider-specific representations, not original source.\",\"REA loaded a verified thin Mach-O image prepared from the original source. Identity and file offsets refer to the original file. The owned temporary image and its Hopper document close together, including on MCP shutdown.\",\"Reported string encodings are inferred from typed bytes and native display; the original source's intended encoding is unknown.\",\"Results depend on Hopper's completed static analysis.\",\"String values cover native typed objects. Hopper may split long literals into adjacent unterminated fragments; string searches match each object independently.\",\"Undecodable typed objects retain native display text with an explicit decoding unknown; these values do not establish decoded source literals.\"],\"unknowns\":[\"native_api was not recorded\",\"native_value_flow was not recorded\",\"swift_string_literal_omissions not recorded\",\"swift_string_literals not recorded\"],\"procedure_address\":\"0x1009fa14c\",\"summary\":{\"procedure\":{\"name\":\"__ZN24linkly_ai_desktop_v3_lib6search7indexer13filename_pass23write_filename_only_doc17hc0f19d4f06878d1cE\",\"address\":\"0x1009fa14c\"},\"pseudocode\":{\"available\":true,\"code_units\":12957},\"value_flow\":{\"available\":false,\"truncated\":false},\"facet_availability\":{\"pseudocode\":{\"available\":true},\"assembly\":{\"available\":true},\"comments\":{\"available\":true},\"callers\":{\"available\":true},\"callees\":{\"available\":true},\"references\":{\"available\":true},\"strings_names\":{\"available\":true},\"cfg\":{\"available\":true}},\"counts\":{\"assembly\":466,\"basic_blocks\":51,\"comments\":0,\"callers\":3,\"callees\":13,\"incoming_references\":7,\"outgoing_references\":109,\"unresolved_calls\":0,\"referenced_strings\":0,\"referenced_names\":41,\"swift_string_literals\":null,\"swift_string_literal_omissions\":null,\"value_flow_operations\":null,\"value_flow_def_use\":null,\"value_flow_effects\":null,\"value_flow_parameters\":null,\"value_flow_parameter_uses\":null},\"limitation_count\":4}},\"confidence\":\"derived\",\"authority\":\"shipped-artifact\",\"environment\":null,\"limitations\":[\"Hopper's public Python API does not expose equivalent external or thunk classification in this dossier.\",\"Native CallReference classifications are observed where available; detailed reference flags remain unknown.\",\"Native calls without resolved target addresses are not represented as edges; enumeration beyond reported CallReference objects is unknown.\",\"Pseudocode and assembly are provider-specific representations, not original source.\",\"REA loaded a verified thin Mach-O image prepared from the original source. Identity and file offsets refer to the original file. The owned temporary image and its Hopper document close together, including on MCP shutdown.\",\"Reported string encodings are inferred from typed bytes and native display; the original source's intended encoding is unknown.\",\"Results depend on Hopper's completed static analysis.\",\"String values cover native typed objects. Hopper may split long literals into adjacent unterminated fragments; string searches match each object independently.\",\"Undecodable typed objects retain native display text with an explicit decoding unknown; these values do not establish decoded source literals.\"],\"relationship_coverage\":{\"status\":\"unknown\",\"reason\":\"Hopper caller reconciliation examined 1664 of 61771 procedures and retained 4176758 encoded bytes; the 4194304 byte reconciliation retention budget was reached. Forward and reverse API coverage and consistency during the live scan remain unknown. This release has no runtime override for the 524288 byte instruction, native-caller, and page allowances or the 4194304 byte retention budget. hopper.caller_scan_budget_ms does not raise them.\",\"limited_directions\":[\"callers\",\"callees\"]},\"locations\":[{\"kind\":\"artifact-path\",\"path\":\"/private/tmp/linkly-rea-check.Rmohcr/linkly-ai-desktop-v3\"},{\"kind\":\"address\",\"address\":\"0x1009fa14c\"}],\"evidence_links\":[\"ev_b10e762d2c5de2df6db17faf78c39b1e40b571c7e973e7c146e948e65e396b7f\"]}"
+      }
+    ],
+    "structuredContent": {
+      "evidence_id": "ev_8e05cebccc4065636d08d85bbbb1dc39755b8423aca26e5bf48912da35cd3dd3",
+      "subject": {
+        "name": "linkly-ai-desktop-v3",
+        "digest": {
+          "sha256": "43664014eb64f7a4b1d4e0ecfa57018d09a3dd5e81db32f1098f7f26e72bee73"
+        },
+        "local_path": "/private/tmp/linkly-rea-check.Rmohcr/linkly-ai-desktop-v3",
+        "format": "mach-o",
+        "architecture": "arm64"
+      },
+      "provider": {
+        "id": "rea-analysis-view",
+        "name": "REA analysis view projection",
+        "version": "1"
+      },
+      "analysis_profile": null,
+      "predicate_type": "rea.analysis-view",
+      "operation": "inspect_analysis_view",
+      "parameters": {
+        "parent_evidence_id": "ev_b10e762d2c5de2df6db17faf78c39b1e40b571c7e973e7c146e948e65e396b7f",
+        "view": {
+          "kind": "summary"
+        }
+      },
+      "raw_result": null,
+      "normalized_result": {
+        "kind": "summary",
+        "view": {
+          "kind": "summary"
+        },
+        "parent_evidence_id": "ev_b10e762d2c5de2df6db17faf78c39b1e40b571c7e973e7c146e948e65e396b7f",
+        "parent_operation": "analyze_function",
+        "parent_digest": "b10e762d2c5de2df6db17faf78c39b1e40b571c7e973e7c146e948e65e396b7f",
+        "view_digest": "2b15c6b53596069df2c478750efc2707e2af8fa18e84217157943ad0d4ffd096",
+        "artifact": {
+          "path": "/private/tmp/linkly-rea-check.Rmohcr/linkly-ai-desktop-v3",
+          "sha256": "43664014eb64f7a4b1d4e0ecfa57018d09a3dd5e81db32f1098f7f26e72bee73"
+        },
+        "coverage": {
+          "status": "complete-within-view",
+          "examined": 1,
+          "total": 1,
+          "next_offset": null,
+          "exhausted": true
+        },
+        "limitations": [
+          "Hopper's public Python API does not expose equivalent external or thunk classification in this dossier.",
+          "Native CallReference classifications are observed where available; detailed reference flags remain unknown.",
+          "Native calls without resolved target addresses are not represented as edges; enumeration beyond reported CallReference objects is unknown.",
+          "Pseudocode and assembly are provider-specific representations, not original source.",
+          "REA loaded a verified thin Mach-O image prepared from the original source. Identity and file offsets refer to the original file. The owned temporary image and its Hopper document close together, including on MCP shutdown.",
+          "Reported string encodings are inferred from typed bytes and native display; the original source's intended encoding is unknown.",
+          "Results depend on Hopper's completed static analysis.",
+          "String values cover native typed objects. Hopper may split long literals into adjacent unterminated fragments; string searches match each object independently.",
+          "Undecodable typed objects retain native display text with an explicit decoding unknown; these values do not establish decoded source literals."
+        ],
+        "unknowns": [
+          "native_api was not recorded",
+          "native_value_flow was not recorded",
+          "swift_string_literal_omissions not recorded",
+          "swift_string_literals not recorded"
+        ],
+        "procedure_address": "0x1009fa14c",
+        "summary": {
+          "procedure": {
+            "name": "__ZN24linkly_ai_desktop_v3_lib6search7indexer13filename_pass23write_filename_only_doc17hc0f19d4f06878d1cE",
+            "address": "0x1009fa14c"
+          },
+          "pseudocode": {
+            "available": true,
+            "code_units": 12957
+          },
+          "value_flow": {
+            "available": false,
+            "truncated": false
+          },
+          "facet_availability": {
+            "pseudocode": {
+              "available": true
+            },
+            "assembly": {
+              "available": true
+            },
+            "comments": {
+              "available": true
+            },
+            "callers": {
+              "available": true
+            },
+            "callees": {
+              "available": true
+            },
+            "references": {
+              "available": true
+            },
+            "strings_names": {
+              "available": true
+            },
+            "cfg": {
+              "available": true
+            }
+          },
+          "counts": {
+            "assembly": 466,
+            "basic_blocks": 51,
+            "comments": 0,
+            "callers": 3,
+            "callees": 13,
+            "incoming_references": 7,
+            "outgoing_references": 109,
+            "unresolved_calls": 0,
+            "referenced_strings": 0,
+            "referenced_names": 41,
+            "swift_string_literals": null,
+            "swift_string_literal_omissions": null,
+            "value_flow_operations": null,
+            "value_flow_def_use": null,
+            "value_flow_effects": null,
+            "value_flow_parameters": null,
+            "value_flow_parameter_uses": null
+          },
+          "limitation_count": 4
+        }
+      },
+      "confidence": "derived",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "Hopper's public Python API does not expose equivalent external or thunk classification in this dossier.",
+        "Native CallReference classifications are observed where available; detailed reference flags remain unknown.",
+        "Native calls without resolved target addresses are not represented as edges; enumeration beyond reported CallReference objects is unknown.",
+        "Pseudocode and assembly are provider-specific representations, not original source.",
+        "REA loaded a verified thin Mach-O image prepared from the original source. Identity and file offsets refer to the original file. The owned temporary image and its Hopper document close together, including on MCP shutdown.",
+        "Reported string encodings are inferred from typed bytes and native display; the original source's intended encoding is unknown.",
+        "Results depend on Hopper's completed static analysis.",
+        "String values cover native typed objects. Hopper may split long literals into adjacent unterminated fragments; string searches match each object independently.",
+        "Undecodable typed objects retain native display text with an explicit decoding unknown; these values do not establish decoded source literals."
+      ],
+      "relationship_coverage": {
+        "status": "unknown",
+        "reason": "Hopper caller reconciliation examined 1664 of 61771 procedures and retained 4176758 encoded bytes; the 4194304 byte reconciliation retention budget was reached. Forward and reverse API coverage and consistency during the live scan remain unknown. This release has no runtime override for the 524288 byte instruction, native-caller, and page allowances or the 4194304 byte retention budget. hopper.caller_scan_budget_ms does not raise them.",
+        "limited_directions": [
+          "callers",
+          "callees"
+        ]
+      },
+      "locations": [
+        {
+          "kind": "artifact-path",
+          "path": "/private/tmp/linkly-rea-check.Rmohcr/linkly-ai-desktop-v3"
+        },
+        {
+          "kind": "address",
+          "address": "0x1009fa14c"
+        }
+      ],
+      "evidence_links": [
+        "ev_b10e762d2c5de2df6db17faf78c39b1e40b571c7e973e7c146e948e65e396b7f"
+      ]
+    }
+  },
+  "filename_restore": {
+    "_meta": {
+      "provenance": {
+        "untrusted_content": true,
+        "source": "analysis_target"
+      }
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"evidence_id\":\"ev_e46b1c81c244bb792bd5058640530fc19d580ce6a9a7387d99eff1ede5c96928\",\"subject\":{\"name\":\"linkly-ai-desktop-v3\",\"digest\":{\"sha256\":\"43664014eb64f7a4b1d4e0ecfa57018d09a3dd5e81db32f1098f7f26e72bee73\"},\"local_path\":\"/private/tmp/linkly-rea-check.Rmohcr/linkly-ai-desktop-v3\",\"format\":\"mach-o\",\"architecture\":\"arm64\"},\"provider\":{\"id\":\"rea-analysis-view\",\"name\":\"REA analysis view projection\",\"version\":\"1\"},\"analysis_profile\":null,\"predicate_type\":\"rea.analysis-view\",\"operation\":\"inspect_analysis_view\",\"parameters\":{\"parent_evidence_id\":\"ev_9944aeb039e530980f8152d8ec033c3eea79816148e409edcd58a712a65fbf0b\",\"view\":{\"kind\":\"summary\"}},\"raw_result\":null,\"normalized_result\":{\"kind\":\"summary\",\"view\":{\"kind\":\"summary\"},\"parent_evidence_id\":\"ev_9944aeb039e530980f8152d8ec033c3eea79816148e409edcd58a712a65fbf0b\",\"parent_operation\":\"analyze_function\",\"parent_digest\":\"9944aeb039e530980f8152d8ec033c3eea79816148e409edcd58a712a65fbf0b\",\"view_digest\":\"5b056e9ebe6c1e2fe0058c858bf419f47426b17cf4327b3a7e60938714e3c604\",\"artifact\":{\"path\":\"/private/tmp/linkly-rea-check.Rmohcr/linkly-ai-desktop-v3\",\"sha256\":\"43664014eb64f7a4b1d4e0ecfa57018d09a3dd5e81db32f1098f7f26e72bee73\"},\"coverage\":{\"status\":\"complete-within-view\",\"examined\":1,\"total\":1,\"next_offset\":null,\"exhausted\":true},\"limitations\":[\"Hopper's public Python API does not expose equivalent external or thunk classification in this dossier.\",\"Native CallReference classifications are observed where available; detailed reference flags remain unknown.\",\"Native calls without resolved target addresses are not represented as edges; enumeration beyond reported CallReference objects is unknown.\",\"Pseudocode and assembly are provider-specific representations, not original source.\",\"REA loaded a verified thin Mach-O image prepared from the original source. Identity and file offsets refer to the original file. The owned temporary image and its Hopper document close together, including on MCP shutdown.\",\"Reported string encodings are inferred from typed bytes and native display; the original source's intended encoding is unknown.\",\"Results depend on Hopper's completed static analysis.\",\"String values cover native typed objects. Hopper may split long literals into adjacent unterminated fragments; string searches match each object independently.\",\"Undecodable typed objects retain native display text with an explicit decoding unknown; these values do not establish decoded source literals.\"],\"unknowns\":[\"native_api was not recorded\",\"native_value_flow was not recorded\",\"swift_string_literal_omissions not recorded\",\"swift_string_literals not recorded\"],\"procedure_address\":\"0x1009faa90\",\"summary\":{\"procedure\":{\"name\":\"__ZN24linkly_ai_desktop_v3_lib6search7indexer13filename_pass39undo_doc_write_restoring_filename_entry17h5d0c0e2c7d398a98E\",\"address\":\"0x1009faa90\"},\"pseudocode\":{\"available\":true,\"code_units\":262},\"value_flow\":{\"available\":false,\"truncated\":false},\"facet_availability\":{\"pseudocode\":{\"available\":true},\"assembly\":{\"available\":true},\"comments\":{\"available\":true},\"callers\":{\"available\":true},\"callees\":{\"available\":true},\"references\":{\"available\":true},\"strings_names\":{\"available\":true},\"cfg\":{\"available\":true}},\"counts\":{\"assembly\":22,\"basic_blocks\":1,\"comments\":0,\"callers\":1,\"callees\":1,\"incoming_references\":1,\"outgoing_references\":1,\"unresolved_calls\":0,\"referenced_strings\":0,\"referenced_names\":1,\"swift_string_literals\":null,\"swift_string_literal_omissions\":null,\"value_flow_operations\":null,\"value_flow_def_use\":null,\"value_flow_effects\":null,\"value_flow_parameters\":null,\"value_flow_parameter_uses\":null},\"limitation_count\":4}},\"confidence\":\"derived\",\"authority\":\"shipped-artifact\",\"environment\":null,\"limitations\":[\"Hopper's public Python API does not expose equivalent external or thunk classification in this dossier.\",\"Native CallReference classifications are observed where available; detailed reference flags remain unknown.\",\"Native calls without resolved target addresses are not represented as edges; enumeration beyond reported CallReference objects is unknown.\",\"Pseudocode and assembly are provider-specific representations, not original source.\",\"REA loaded a verified thin Mach-O image prepared from the original source. Identity and file offsets refer to the original file. The owned temporary image and its Hopper document close together, including on MCP shutdown.\",\"Reported string encodings are inferred from typed bytes and native display; the original source's intended encoding is unknown.\",\"Results depend on Hopper's completed static analysis.\",\"String values cover native typed objects. Hopper may split long literals into adjacent unterminated fragments; string searches match each object independently.\",\"Undecodable typed objects retain native display text with an explicit decoding unknown; these values do not establish decoded source literals.\"],\"relationship_coverage\":{\"status\":\"unknown\",\"reason\":\"Hopper caller reconciliation examined 1664 of 61771 procedures and retained 4176758 encoded bytes; the 4194304 byte reconciliation retention budget was reached. Forward and reverse API coverage and consistency during the live scan remain unknown. This release has no runtime override for the 524288 byte instruction, native-caller, and page allowances or the 4194304 byte retention budget. hopper.caller_scan_budget_ms does not raise them.\",\"limited_directions\":[\"callers\",\"callees\"]},\"locations\":[{\"kind\":\"artifact-path\",\"path\":\"/private/tmp/linkly-rea-check.Rmohcr/linkly-ai-desktop-v3\"},{\"kind\":\"address\",\"address\":\"0x1009faa90\"}],\"evidence_links\":[\"ev_9944aeb039e530980f8152d8ec033c3eea79816148e409edcd58a712a65fbf0b\"]}"
+      }
+    ],
+    "structuredContent": {
+      "evidence_id": "ev_e46b1c81c244bb792bd5058640530fc19d580ce6a9a7387d99eff1ede5c96928",
+      "subject": {
+        "name": "linkly-ai-desktop-v3",
+        "digest": {
+          "sha256": "43664014eb64f7a4b1d4e0ecfa57018d09a3dd5e81db32f1098f7f26e72bee73"
+        },
+        "local_path": "/private/tmp/linkly-rea-check.Rmohcr/linkly-ai-desktop-v3",
+        "format": "mach-o",
+        "architecture": "arm64"
+      },
+      "provider": {
+        "id": "rea-analysis-view",
+        "name": "REA analysis view projection",
+        "version": "1"
+      },
+      "analysis_profile": null,
+      "predicate_type": "rea.analysis-view",
+      "operation": "inspect_analysis_view",
+      "parameters": {
+        "parent_evidence_id": "ev_9944aeb039e530980f8152d8ec033c3eea79816148e409edcd58a712a65fbf0b",
+        "view": {
+          "kind": "summary"
+        }
+      },
+      "raw_result": null,
+      "normalized_result": {
+        "kind": "summary",
+        "view": {
+          "kind": "summary"
+        },
+        "parent_evidence_id": "ev_9944aeb039e530980f8152d8ec033c3eea79816148e409edcd58a712a65fbf0b",
+        "parent_operation": "analyze_function",
+        "parent_digest": "9944aeb039e530980f8152d8ec033c3eea79816148e409edcd58a712a65fbf0b",
+        "view_digest": "5b056e9ebe6c1e2fe0058c858bf419f47426b17cf4327b3a7e60938714e3c604",
+        "artifact": {
+          "path": "/private/tmp/linkly-rea-check.Rmohcr/linkly-ai-desktop-v3",
+          "sha256": "43664014eb64f7a4b1d4e0ecfa57018d09a3dd5e81db32f1098f7f26e72bee73"
+        },
+        "coverage": {
+          "status": "complete-within-view",
+          "examined": 1,
+          "total": 1,
+          "next_offset": null,
+          "exhausted": true
+        },
+        "limitations": [
+          "Hopper's public Python API does not expose equivalent external or thunk classification in this dossier.",
+          "Native CallReference classifications are observed where available; detailed reference flags remain unknown.",
+          "Native calls without resolved target addresses are not represented as edges; enumeration beyond reported CallReference objects is unknown.",
+          "Pseudocode and assembly are provider-specific representations, not original source.",
+          "REA loaded a verified thin Mach-O image prepared from the original source. Identity and file offsets refer to the original file. The owned temporary image and its Hopper document close together, including on MCP shutdown.",
+          "Reported string encodings are inferred from typed bytes and native display; the original source's intended encoding is unknown.",
+          "Results depend on Hopper's completed static analysis.",
+          "String values cover native typed objects. Hopper may split long literals into adjacent unterminated fragments; string searches match each object independently.",
+          "Undecodable typed objects retain native display text with an explicit decoding unknown; these values do not establish decoded source literals."
+        ],
+        "unknowns": [
+          "native_api was not recorded",
+          "native_value_flow was not recorded",
+          "swift_string_literal_omissions not recorded",
+          "swift_string_literals not recorded"
+        ],
+        "procedure_address": "0x1009faa90",
+        "summary": {
+          "procedure": {
+            "name": "__ZN24linkly_ai_desktop_v3_lib6search7indexer13filename_pass39undo_doc_write_restoring_filename_entry17h5d0c0e2c7d398a98E",
+            "address": "0x1009faa90"
+          },
+          "pseudocode": {
+            "available": true,
+            "code_units": 262
+          },
+          "value_flow": {
+            "available": false,
+            "truncated": false
+          },
+          "facet_availability": {
+            "pseudocode": {
+              "available": true
+            },
+            "assembly": {
+              "available": true
+            },
+            "comments": {
+              "available": true
+            },
+            "callers": {
+              "available": true
+            },
+            "callees": {
+              "available": true
+            },
+            "references": {
+              "available": true
+            },
+            "strings_names": {
+              "available": true
+            },
+            "cfg": {
+              "available": true
+            }
+          },
+          "counts": {
+            "assembly": 22,
+            "basic_blocks": 1,
+            "comments": 0,
+            "callers": 1,
+            "callees": 1,
+            "incoming_references": 1,
+            "outgoing_references": 1,
+            "unresolved_calls": 0,
+            "referenced_strings": 0,
+            "referenced_names": 1,
+            "swift_string_literals": null,
+            "swift_string_literal_omissions": null,
+            "value_flow_operations": null,
+            "value_flow_def_use": null,
+            "value_flow_effects": null,
+            "value_flow_parameters": null,
+            "value_flow_parameter_uses": null
+          },
+          "limitation_count": 4
+        }
+      },
+      "confidence": "derived",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "Hopper's public Python API does not expose equivalent external or thunk classification in this dossier.",
+        "Native CallReference classifications are observed where available; detailed reference flags remain unknown.",
+        "Native calls without resolved target addresses are not represented as edges; enumeration beyond reported CallReference objects is unknown.",
+        "Pseudocode and assembly are provider-specific representations, not original source.",
+        "REA loaded a verified thin Mach-O image prepared from the original source. Identity and file offsets refer to the original file. The owned temporary image and its Hopper document close together, including on MCP shutdown.",
+        "Reported string encodings are inferred from typed bytes and native display; the original source's intended encoding is unknown.",
+        "Results depend on Hopper's completed static analysis.",
+        "String values cover native typed objects. Hopper may split long literals into adjacent unterminated fragments; string searches match each object independently.",
+        "Undecodable typed objects retain native display text with an explicit decoding unknown; these values do not establish decoded source literals."
+      ],
+      "relationship_coverage": {
+        "status": "unknown",
+        "reason": "Hopper caller reconciliation examined 1664 of 61771 procedures and retained 4176758 encoded bytes; the 4194304 byte reconciliation retention budget was reached. Forward and reverse API coverage and consistency during the live scan remain unknown. This release has no runtime override for the 524288 byte instruction, native-caller, and page allowances or the 4194304 byte retention budget. hopper.caller_scan_budget_ms does not raise them.",
+        "limited_directions": [
+          "callers",
+          "callees"
+        ]
+      },
+      "locations": [
+        {
+          "kind": "artifact-path",
+          "path": "/private/tmp/linkly-rea-check.Rmohcr/linkly-ai-desktop-v3"
+        },
+        {
+          "kind": "address",
+          "address": "0x1009faa90"
+        }
+      ],
+      "evidence_links": [
+        "ev_9944aeb039e530980f8152d8ec033c3eea79816148e409edcd58a712a65fbf0b"
+      ]
+    }
+  },
+  "pipeline_request": {
+    "_meta": {
+      "provenance": {
+        "untrusted_content": true,
+        "source": "analysis_target"
+      }
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"evidence_id\":\"ev_ad04df1ed2d2e8889bb8cb31c68fc9c235b73bdeec7ab98429d9094596200efa\",\"subject\":{\"name\":\"linkly-ai-desktop-v3\",\"digest\":{\"sha256\":\"43664014eb64f7a4b1d4e0ecfa57018d09a3dd5e81db32f1098f7f26e72bee73\"},\"local_path\":\"/private/tmp/linkly-rea-check.Rmohcr/linkly-ai-desktop-v3\",\"format\":\"mach-o\",\"architecture\":\"arm64\"},\"provider\":{\"id\":\"rea-analysis-view\",\"name\":\"REA analysis view projection\",\"version\":\"1\"},\"analysis_profile\":null,\"predicate_type\":\"rea.analysis-view\",\"operation\":\"inspect_analysis_view\",\"parameters\":{\"parent_evidence_id\":\"ev_d053005d9fd55850e27ad4038e1e7097e6e179653373cb0bcd140e3b4c1c915d\",\"view\":{\"kind\":\"summary\"}},\"raw_result\":null,\"normalized_result\":{\"kind\":\"summary\",\"view\":{\"kind\":\"summary\"},\"parent_evidence_id\":\"ev_d053005d9fd55850e27ad4038e1e7097e6e179653373cb0bcd140e3b4c1c915d\",\"parent_operation\":\"analyze_function\",\"parent_digest\":\"d053005d9fd55850e27ad4038e1e7097e6e179653373cb0bcd140e3b4c1c915d\",\"view_digest\":\"e7b0c1721f8501465271aee9d7e0c6bdc6f00da16370b42ba701982c2ddbdc3e\",\"artifact\":{\"path\":\"/private/tmp/linkly-rea-check.Rmohcr/linkly-ai-desktop-v3\",\"sha256\":\"43664014eb64f7a4b1d4e0ecfa57018d09a3dd5e81db32f1098f7f26e72bee73\"},\"coverage\":{\"status\":\"complete-within-view\",\"examined\":1,\"total\":1,\"next_offset\":null,\"exhausted\":true},\"limitations\":[\"Hopper's public Python API does not expose equivalent external or thunk classification in this dossier.\",\"Native CallReference classifications are observed where available; detailed reference flags remain unknown.\",\"Native calls without resolved target addresses are not represented as edges; enumeration beyond reported CallReference objects is unknown.\",\"Pseudocode and assembly are provider-specific representations, not original source.\",\"REA loaded a verified thin Mach-O image prepared from the original source. Identity and file offsets refer to the original file. The owned temporary image and its Hopper document close together, including on MCP shutdown.\",\"Reported string encodings are inferred from typed bytes and native display; the original source's intended encoding is unknown.\",\"Results depend on Hopper's completed static analysis.\",\"String values cover native typed objects. Hopper may split long literals into adjacent unterminated fragments; string searches match each object independently.\",\"Undecodable typed objects retain native display text with an explicit decoding unknown; these values do not establish decoded source literals.\"],\"unknowns\":[\"native_api was not recorded\",\"native_value_flow was not recorded\",\"swift_string_literal_omissions not recorded\",\"swift_string_literals not recorded\"],\"procedure_address\":\"0x1009f8260\",\"summary\":{\"procedure\":{\"name\":\"__ZN24linkly_ai_desktop_v3_lib6search7indexer11coordinator19PipelineCoordinator11request_run17ha8a296dc1bf53baaE\",\"address\":\"0x1009f8260\"},\"pseudocode\":{\"available\":true,\"code_units\":7011},\"value_flow\":{\"available\":false,\"truncated\":false},\"facet_availability\":{\"pseudocode\":{\"available\":true},\"assembly\":{\"available\":true},\"comments\":{\"available\":true},\"callers\":{\"available\":true},\"callees\":{\"available\":true},\"references\":{\"available\":true},\"strings_names\":{\"available\":true},\"cfg\":{\"available\":true}},\"counts\":{\"assembly\":57,\"basic_blocks\":14,\"comments\":0,\"callers\":1,\"callees\":5,\"incoming_references\":1,\"outgoing_references\":21,\"unresolved_calls\":0,\"referenced_strings\":0,\"referenced_names\":8,\"swift_string_literals\":null,\"swift_string_literal_omissions\":null,\"value_flow_operations\":null,\"value_flow_def_use\":null,\"value_flow_effects\":null,\"value_flow_parameters\":null,\"value_flow_parameter_uses\":null},\"limitation_count\":4}},\"confidence\":\"derived\",\"authority\":\"shipped-artifact\",\"environment\":null,\"limitations\":[\"Hopper's public Python API does not expose equivalent external or thunk classification in this dossier.\",\"Native CallReference classifications are observed where available; detailed reference flags remain unknown.\",\"Native calls without resolved target addresses are not represented as edges; enumeration beyond reported CallReference objects is unknown.\",\"Pseudocode and assembly are provider-specific representations, not original source.\",\"REA loaded a verified thin Mach-O image prepared from the original source. Identity and file offsets refer to the original file. The owned temporary image and its Hopper document close together, including on MCP shutdown.\",\"Reported string encodings are inferred from typed bytes and native display; the original source's intended encoding is unknown.\",\"Results depend on Hopper's completed static analysis.\",\"String values cover native typed objects. Hopper may split long literals into adjacent unterminated fragments; string searches match each object independently.\",\"Undecodable typed objects retain native display text with an explicit decoding unknown; these values do not establish decoded source literals.\"],\"relationship_coverage\":{\"status\":\"unknown\",\"reason\":\"Hopper caller reconciliation examined 1664 of 61771 procedures and retained 4176758 encoded bytes; the 4194304 byte reconciliation retention budget was reached. Forward and reverse API coverage and consistency during the live scan remain unknown. This release has no runtime override for the 524288 byte instruction, native-caller, and page allowances or the 4194304 byte retention budget. hopper.caller_scan_budget_ms does not raise them.\",\"limited_directions\":[\"callers\",\"callees\"]},\"locations\":[{\"kind\":\"artifact-path\",\"path\":\"/private/tmp/linkly-rea-check.Rmohcr/linkly-ai-desktop-v3\"},{\"kind\":\"address\",\"address\":\"0x1009f8260\"}],\"evidence_links\":[\"ev_d053005d9fd55850e27ad4038e1e7097e6e179653373cb0bcd140e3b4c1c915d\"]}"
+      }
+    ],
+    "structuredContent": {
+      "evidence_id": "ev_ad04df1ed2d2e8889bb8cb31c68fc9c235b73bdeec7ab98429d9094596200efa",
+      "subject": {
+        "name": "linkly-ai-desktop-v3",
+        "digest": {
+          "sha256": "43664014eb64f7a4b1d4e0ecfa57018d09a3dd5e81db32f1098f7f26e72bee73"
+        },
+        "local_path": "/private/tmp/linkly-rea-check.Rmohcr/linkly-ai-desktop-v3",
+        "format": "mach-o",
+        "architecture": "arm64"
+      },
+      "provider": {
+        "id": "rea-analysis-view",
+        "name": "REA analysis view projection",
+        "version": "1"
+      },
+      "analysis_profile": null,
+      "predicate_type": "rea.analysis-view",
+      "operation": "inspect_analysis_view",
+      "parameters": {
+        "parent_evidence_id": "ev_d053005d9fd55850e27ad4038e1e7097e6e179653373cb0bcd140e3b4c1c915d",
+        "view": {
+          "kind": "summary"
+        }
+      },
+      "raw_result": null,
+      "normalized_result": {
+        "kind": "summary",
+        "view": {
+          "kind": "summary"
+        },
+        "parent_evidence_id": "ev_d053005d9fd55850e27ad4038e1e7097e6e179653373cb0bcd140e3b4c1c915d",
+        "parent_operation": "analyze_function",
+        "parent_digest": "d053005d9fd55850e27ad4038e1e7097e6e179653373cb0bcd140e3b4c1c915d",
+        "view_digest": "e7b0c1721f8501465271aee9d7e0c6bdc6f00da16370b42ba701982c2ddbdc3e",
+        "artifact": {
+          "path": "/private/tmp/linkly-rea-check.Rmohcr/linkly-ai-desktop-v3",
+          "sha256": "43664014eb64f7a4b1d4e0ecfa57018d09a3dd5e81db32f1098f7f26e72bee73"
+        },
+        "coverage": {
+          "status": "complete-within-view",
+          "examined": 1,
+          "total": 1,
+          "next_offset": null,
+          "exhausted": true
+        },
+        "limitations": [
+          "Hopper's public Python API does not expose equivalent external or thunk classification in this dossier.",
+          "Native CallReference classifications are observed where available; detailed reference flags remain unknown.",
+          "Native calls without resolved target addresses are not represented as edges; enumeration beyond reported CallReference objects is unknown.",
+          "Pseudocode and assembly are provider-specific representations, not original source.",
+          "REA loaded a verified thin Mach-O image prepared from the original source. Identity and file offsets refer to the original file. The owned temporary image and its Hopper document close together, including on MCP shutdown.",
+          "Reported string encodings are inferred from typed bytes and native display; the original source's intended encoding is unknown.",
+          "Results depend on Hopper's completed static analysis.",
+          "String values cover native typed objects. Hopper may split long literals into adjacent unterminated fragments; string searches match each object independently.",
+          "Undecodable typed objects retain native display text with an explicit decoding unknown; these values do not establish decoded source literals."
+        ],
+        "unknowns": [
+          "native_api was not recorded",
+          "native_value_flow was not recorded",
+          "swift_string_literal_omissions not recorded",
+          "swift_string_literals not recorded"
+        ],
+        "procedure_address": "0x1009f8260",
+        "summary": {
+          "procedure": {
+            "name": "__ZN24linkly_ai_desktop_v3_lib6search7indexer11coordinator19PipelineCoordinator11request_run17ha8a296dc1bf53baaE",
+            "address": "0x1009f8260"
+          },
+          "pseudocode": {
+            "available": true,
+            "code_units": 7011
+          },
+          "value_flow": {
+            "available": false,
+            "truncated": false
+          },
+          "facet_availability": {
+            "pseudocode": {
+              "available": true
+            },
+            "assembly": {
+              "available": true
+            },
+            "comments": {
+              "available": true
+            },
+            "callers": {
+              "available": true
+            },
+            "callees": {
+              "available": true
+            },
+            "references": {
+              "available": true
+            },
+            "strings_names": {
+              "available": true
+            },
+            "cfg": {
+              "available": true
+            }
+          },
+          "counts": {
+            "assembly": 57,
+            "basic_blocks": 14,
+            "comments": 0,
+            "callers": 1,
+            "callees": 5,
+            "incoming_references": 1,
+            "outgoing_references": 21,
+            "unresolved_calls": 0,
+            "referenced_strings": 0,
+            "referenced_names": 8,
+            "swift_string_literals": null,
+            "swift_string_literal_omissions": null,
+            "value_flow_operations": null,
+            "value_flow_def_use": null,
+            "value_flow_effects": null,
+            "value_flow_parameters": null,
+            "value_flow_parameter_uses": null
+          },
+          "limitation_count": 4
+        }
+      },
+      "confidence": "derived",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "Hopper's public Python API does not expose equivalent external or thunk classification in this dossier.",
+        "Native CallReference classifications are observed where available; detailed reference flags remain unknown.",
+        "Native calls without resolved target addresses are not represented as edges; enumeration beyond reported CallReference objects is unknown.",
+        "Pseudocode and assembly are provider-specific representations, not original source.",
+        "REA loaded a verified thin Mach-O image prepared from the original source. Identity and file offsets refer to the original file. The owned temporary image and its Hopper document close together, including on MCP shutdown.",
+        "Reported string encodings are inferred from typed bytes and native display; the original source's intended encoding is unknown.",
+        "Results depend on Hopper's completed static analysis.",
+        "String values cover native typed objects. Hopper may split long literals into adjacent unterminated fragments; string searches match each object independently.",
+        "Undecodable typed objects retain native display text with an explicit decoding unknown; these values do not establish decoded source literals."
+      ],
+      "relationship_coverage": {
+        "status": "unknown",
+        "reason": "Hopper caller reconciliation examined 1664 of 61771 procedures and retained 4176758 encoded bytes; the 4194304 byte reconciliation retention budget was reached. Forward and reverse API coverage and consistency during the live scan remain unknown. This release has no runtime override for the 524288 byte instruction, native-caller, and page allowances or the 4194304 byte retention budget. hopper.caller_scan_budget_ms does not raise them.",
+        "limited_directions": [
+          "callers",
+          "callees"
+        ]
+      },
+      "locations": [
+        {
+          "kind": "artifact-path",
+          "path": "/private/tmp/linkly-rea-check.Rmohcr/linkly-ai-desktop-v3"
+        },
+        {
+          "kind": "address",
+          "address": "0x1009f8260"
+        }
+      ],
+      "evidence_links": [
+        "ev_d053005d9fd55850e27ad4038e1e7097e6e179653373cb0bcd140e3b4c1c915d"
+      ]
+    }
+  },
+  "claimable_task_predicate": {
+    "_meta": {
+      "provenance": {
+        "untrusted_content": true,
+        "source": "analysis_target"
+      }
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"evidence_id\":\"ev_7f5c8b8e8355b204df4277dcb3f6961bf7cf69e6b1cf08a405fe048dff8fbe31\",\"subject\":{\"name\":\"linkly-ai-desktop-v3\",\"digest\":{\"sha256\":\"43664014eb64f7a4b1d4e0ecfa57018d09a3dd5e81db32f1098f7f26e72bee73\"},\"local_path\":\"/private/tmp/linkly-rea-check.Rmohcr/linkly-ai-desktop-v3\",\"format\":\"mach-o\",\"architecture\":\"arm64\"},\"provider\":{\"id\":\"rea-analysis-view\",\"name\":\"REA analysis view projection\",\"version\":\"1\"},\"analysis_profile\":null,\"predicate_type\":\"rea.analysis-view\",\"operation\":\"inspect_analysis_view\",\"parameters\":{\"parent_evidence_id\":\"ev_7ea6e69f0f5e463612dccff0cf44f9d9b45e87b0503ce66c422c951ac6edc0cc\",\"view\":{\"kind\":\"summary\"}},\"raw_result\":null,\"normalized_result\":{\"kind\":\"summary\",\"view\":{\"kind\":\"summary\"},\"parent_evidence_id\":\"ev_7ea6e69f0f5e463612dccff0cf44f9d9b45e87b0503ce66c422c951ac6edc0cc\",\"parent_operation\":\"analyze_function\",\"parent_digest\":\"7ea6e69f0f5e463612dccff0cf44f9d9b45e87b0503ce66c422c951ac6edc0cc\",\"view_digest\":\"ee622cdf3e2947b4d7563b73a0d8e7e605a7aa2296b5a9e8207097f414d6ad12\",\"artifact\":{\"path\":\"/private/tmp/linkly-rea-check.Rmohcr/linkly-ai-desktop-v3\",\"sha256\":\"43664014eb64f7a4b1d4e0ecfa57018d09a3dd5e81db32f1098f7f26e72bee73\"},\"coverage\":{\"status\":\"complete-within-view\",\"examined\":1,\"total\":1,\"next_offset\":null,\"exhausted\":true},\"limitations\":[\"Hopper's public Python API does not expose equivalent external or thunk classification in this dossier.\",\"Native CallReference classifications are observed where available; detailed reference flags remain unknown.\",\"Native calls without resolved target addresses are not represented as edges; enumeration beyond reported CallReference objects is unknown.\",\"Pseudocode and assembly are provider-specific representations, not original source.\",\"REA loaded a verified thin Mach-O image prepared from the original source. Identity and file offsets refer to the original file. The owned temporary image and its Hopper document close together, including on MCP shutdown.\",\"Reported string encodings are inferred from typed bytes and native display; the original source's intended encoding is unknown.\",\"Results depend on Hopper's completed static analysis.\",\"String values cover native typed objects. Hopper may split long literals into adjacent unterminated fragments; string searches match each object independently.\",\"Undecodable typed objects retain native display text with an explicit decoding unknown; these values do not establish decoded source literals.\"],\"unknowns\":[\"native_api was not recorded\",\"native_value_flow was not recorded\",\"swift_string_literal_omissions not recorded\",\"swift_string_literals not recorded\"],\"procedure_address\":\"0x1009bb3f8\",\"summary\":{\"procedure\":{\"name\":\"__ZN24linkly_ai_desktop_v3_lib6search10long_tasks28claimable_task_predicate_sql17h5a539d7fc39f215fE\",\"address\":\"0x1009bb3f8\"},\"pseudocode\":{\"available\":true,\"code_units\":1137},\"value_flow\":{\"available\":false,\"truncated\":false},\"facet_availability\":{\"pseudocode\":{\"available\":true},\"assembly\":{\"available\":true},\"comments\":{\"available\":true},\"callers\":{\"available\":true},\"callees\":{\"available\":true},\"references\":{\"available\":true},\"strings_names\":{\"available\":true},\"cfg\":{\"available\":true}},\"counts\":{\"assembly\":64,\"basic_blocks\":7,\"comments\":0,\"callers\":3,\"callees\":3,\"incoming_references\":3,\"outgoing_references\":14,\"unresolved_calls\":0,\"referenced_strings\":2,\"referenced_names\":9,\"swift_string_literals\":null,\"swift_string_literal_omissions\":null,\"value_flow_operations\":null,\"value_flow_def_use\":null,\"value_flow_effects\":null,\"value_flow_parameters\":null,\"value_flow_parameter_uses\":null},\"limitation_count\":4}},\"confidence\":\"derived\",\"authority\":\"shipped-artifact\",\"environment\":null,\"limitations\":[\"Hopper's public Python API does not expose equivalent external or thunk classification in this dossier.\",\"Native CallReference classifications are observed where available; detailed reference flags remain unknown.\",\"Native calls without resolved target addresses are not represented as edges; enumeration beyond reported CallReference objects is unknown.\",\"Pseudocode and assembly are provider-specific representations, not original source.\",\"REA loaded a verified thin Mach-O image prepared from the original source. Identity and file offsets refer to the original file. The owned temporary image and its Hopper document close together, including on MCP shutdown.\",\"Reported string encodings are inferred from typed bytes and native display; the original source's intended encoding is unknown.\",\"Results depend on Hopper's completed static analysis.\",\"String values cover native typed objects. Hopper may split long literals into adjacent unterminated fragments; string searches match each object independently.\",\"Undecodable typed objects retain native display text with an explicit decoding unknown; these values do not establish decoded source literals.\"],\"relationship_coverage\":{\"status\":\"unknown\",\"reason\":\"Hopper caller reconciliation examined 1664 of 61771 procedures and retained 4176758 encoded bytes; the 4194304 byte reconciliation retention budget was reached. Forward and reverse API coverage and consistency during the live scan remain unknown. This release has no runtime override for the 524288 byte instruction, native-caller, and page allowances or the 4194304 byte retention budget. hopper.caller_scan_budget_ms does not raise them.\",\"limited_directions\":[\"callers\",\"callees\"]},\"locations\":[{\"kind\":\"artifact-path\",\"path\":\"/private/tmp/linkly-rea-check.Rmohcr/linkly-ai-desktop-v3\"},{\"kind\":\"address\",\"address\":\"0x1009bb3f8\"}],\"evidence_links\":[\"ev_7ea6e69f0f5e463612dccff0cf44f9d9b45e87b0503ce66c422c951ac6edc0cc\"]}"
+      }
+    ],
+    "structuredContent": {
+      "evidence_id": "ev_7f5c8b8e8355b204df4277dcb3f6961bf7cf69e6b1cf08a405fe048dff8fbe31",
+      "subject": {
+        "name": "linkly-ai-desktop-v3",
+        "digest": {
+          "sha256": "43664014eb64f7a4b1d4e0ecfa57018d09a3dd5e81db32f1098f7f26e72bee73"
+        },
+        "local_path": "/private/tmp/linkly-rea-check.Rmohcr/linkly-ai-desktop-v3",
+        "format": "mach-o",
+        "architecture": "arm64"
+      },
+      "provider": {
+        "id": "rea-analysis-view",
+        "name": "REA analysis view projection",
+        "version": "1"
+      },
+      "analysis_profile": null,
+      "predicate_type": "rea.analysis-view",
+      "operation": "inspect_analysis_view",
+      "parameters": {
+        "parent_evidence_id": "ev_7ea6e69f0f5e463612dccff0cf44f9d9b45e87b0503ce66c422c951ac6edc0cc",
+        "view": {
+          "kind": "summary"
+        }
+      },
+      "raw_result": null,
+      "normalized_result": {
+        "kind": "summary",
+        "view": {
+          "kind": "summary"
+        },
+        "parent_evidence_id": "ev_7ea6e69f0f5e463612dccff0cf44f9d9b45e87b0503ce66c422c951ac6edc0cc",
+        "parent_operation": "analyze_function",
+        "parent_digest": "7ea6e69f0f5e463612dccff0cf44f9d9b45e87b0503ce66c422c951ac6edc0cc",
+        "view_digest": "ee622cdf3e2947b4d7563b73a0d8e7e605a7aa2296b5a9e8207097f414d6ad12",
+        "artifact": {
+          "path": "/private/tmp/linkly-rea-check.Rmohcr/linkly-ai-desktop-v3",
+          "sha256": "43664014eb64f7a4b1d4e0ecfa57018d09a3dd5e81db32f1098f7f26e72bee73"
+        },
+        "coverage": {
+          "status": "complete-within-view",
+          "examined": 1,
+          "total": 1,
+          "next_offset": null,
+          "exhausted": true
+        },
+        "limitations": [
+          "Hopper's public Python API does not expose equivalent external or thunk classification in this dossier.",
+          "Native CallReference classifications are observed where available; detailed reference flags remain unknown.",
+          "Native calls without resolved target addresses are not represented as edges; enumeration beyond reported CallReference objects is unknown.",
+          "Pseudocode and assembly are provider-specific representations, not original source.",
+          "REA loaded a verified thin Mach-O image prepared from the original source. Identity and file offsets refer to the original file. The owned temporary image and its Hopper document close together, including on MCP shutdown.",
+          "Reported string encodings are inferred from typed bytes and native display; the original source's intended encoding is unknown.",
+          "Results depend on Hopper's completed static analysis.",
+          "String values cover native typed objects. Hopper may split long literals into adjacent unterminated fragments; string searches match each object independently.",
+          "Undecodable typed objects retain native display text with an explicit decoding unknown; these values do not establish decoded source literals."
+        ],
+        "unknowns": [
+          "native_api was not recorded",
+          "native_value_flow was not recorded",
+          "swift_string_literal_omissions not recorded",
+          "swift_string_literals not recorded"
+        ],
+        "procedure_address": "0x1009bb3f8",
+        "summary": {
+          "procedure": {
+            "name": "__ZN24linkly_ai_desktop_v3_lib6search10long_tasks28claimable_task_predicate_sql17h5a539d7fc39f215fE",
+            "address": "0x1009bb3f8"
+          },
+          "pseudocode": {
+            "available": true,
+            "code_units": 1137
+          },
+          "value_flow": {
+            "available": false,
+            "truncated": false
+          },
+          "facet_availability": {
+            "pseudocode": {
+              "available": true
+            },
+            "assembly": {
+              "available": true
+            },
+            "comments": {
+              "available": true
+            },
+            "callers": {
+              "available": true
+            },
+            "callees": {
+              "available": true
+            },
+            "references": {
+              "available": true
+            },
+            "strings_names": {
+              "available": true
+            },
+            "cfg": {
+              "available": true
+            }
+          },
+          "counts": {
+            "assembly": 64,
+            "basic_blocks": 7,
+            "comments": 0,
+            "callers": 3,
+            "callees": 3,
+            "incoming_references": 3,
+            "outgoing_references": 14,
+            "unresolved_calls": 0,
+            "referenced_strings": 2,
+            "referenced_names": 9,
+            "swift_string_literals": null,
+            "swift_string_literal_omissions": null,
+            "value_flow_operations": null,
+            "value_flow_def_use": null,
+            "value_flow_effects": null,
+            "value_flow_parameters": null,
+            "value_flow_parameter_uses": null
+          },
+          "limitation_count": 4
+        }
+      },
+      "confidence": "derived",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "Hopper's public Python API does not expose equivalent external or thunk classification in this dossier.",
+        "Native CallReference classifications are observed where available; detailed reference flags remain unknown.",
+        "Native calls without resolved target addresses are not represented as edges; enumeration beyond reported CallReference objects is unknown.",
+        "Pseudocode and assembly are provider-specific representations, not original source.",
+        "REA loaded a verified thin Mach-O image prepared from the original source. Identity and file offsets refer to the original file. The owned temporary image and its Hopper document close together, including on MCP shutdown.",
+        "Reported string encodings are inferred from typed bytes and native display; the original source's intended encoding is unknown.",
+        "Results depend on Hopper's completed static analysis.",
+        "String values cover native typed objects. Hopper may split long literals into adjacent unterminated fragments; string searches match each object independently.",
+        "Undecodable typed objects retain native display text with an explicit decoding unknown; these values do not establish decoded source literals."
+      ],
+      "relationship_coverage": {
+        "status": "unknown",
+        "reason": "Hopper caller reconciliation examined 1664 of 61771 procedures and retained 4176758 encoded bytes; the 4194304 byte reconciliation retention budget was reached. Forward and reverse API coverage and consistency during the live scan remain unknown. This release has no runtime override for the 524288 byte instruction, native-caller, and page allowances or the 4194304 byte retention budget. hopper.caller_scan_budget_ms does not raise them.",
+        "limited_directions": [
+          "callers",
+          "callees"
+        ]
+      },
+      "locations": [
+        {
+          "kind": "artifact-path",
+          "path": "/private/tmp/linkly-rea-check.Rmohcr/linkly-ai-desktop-v3"
+        },
+        {
+          "kind": "address",
+          "address": "0x1009bb3f8"
+        }
+      ],
+      "evidence_links": [
+        "ev_7ea6e69f0f5e463612dccff0cf44f9d9b45e87b0503ce66c422c951ac6edc0cc"
+      ]
+    }
+  },
+  "export": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"result\":{\"path\":\"/Users/licheng/Documents/knowledge_base/工作空间/01.P工作项目/202611_知识工程新版/Linkly复刻设计/REA-Hopper函数证据.json\",\"bytes\":831314,\"records\":10,\"unknowns\":0}}"
+      }
+    ],
+    "structuredContent": {
+      "result": {
+        "path": "/Users/licheng/Documents/knowledge_base/工作空间/01.P工作项目/202611_知识工程新版/Linkly复刻设计/REA-Hopper函数证据.json",
+        "bytes": 831314,
+        "records": 10,
+        "unknowns": 0
+      }
+    }
+  },
+  "close": {
+    "_meta": {
+      "provenance": {
+        "untrusted_content": true,
+        "source": "analysis_target"
+      }
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"result\":null}"
+      }
+    ],
+    "structuredContent": {
+      "result": null
+    }
+  }
+}

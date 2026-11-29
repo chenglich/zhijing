@@ -1,0 +1,57 @@
+{
+  "open_binary": {
+    "_meta": {
+      "provenance": {
+        "untrusted_content": true,
+        "source": "analysis_target"
+      }
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"result\":{\"path\":\"/Applications/Linkly AI.app/Contents/MacOS/linkly-ai-desktop-v3\",\"sha256\":\"43664014eb64f7a4b1d4e0ecfa57018d09a3dd5e81db32f1098f7f26e72bee73\",\"kind\":\"executable\",\"format\":\"mach-o\",\"architecture\":\"arm64\"}}"
+      }
+    ],
+    "structuredContent": {
+      "result": {
+        "path": "/Applications/Linkly AI.app/Contents/MacOS/linkly-ai-desktop-v3",
+        "sha256": "43664014eb64f7a4b1d4e0ecfa57018d09a3dd5e81db32f1098f7f26e72bee73",
+        "kind": "executable",
+        "format": "mach-o",
+        "architecture": "arm64"
+      }
+    }
+  },
+  "rank_fusion": {
+    "_meta": {
+      "provenance": {
+        "untrusted_content": true,
+        "source": "analysis_target"
+      }
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"error\":{\"code\":\"provider_unavailable\",\"category\":\"unavailable\",\"message\":\"This Hopper target is already open in REA session e037cfa1-229a-4ee8-afac-73527b98bbae. Use that REA session or close it before opening this target again.\",\"retryable\":true,\"remediation\":{\"action\":\"Use the active REA session e037cfa1-229a-4ee8-afac-73527b98bbae or close it before opening this target again.\"},\"details\":{\"stage\":\"launch\",\"provider_state\":\"unknown\",\"retry_action\":\"unknown\",\"owner_run_id\":\"e037cfa1-229a-4ee8-afac-73527b98bbae\"}}}"
+      }
+    ],
+    "isError": true
+  },
+  "close": {
+    "_meta": {
+      "provenance": {
+        "untrusted_content": true,
+        "source": "analysis_target"
+      }
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"result\":null}"
+      }
+    ],
+    "structuredContent": {
+      "result": null
+    }
+  }
+}

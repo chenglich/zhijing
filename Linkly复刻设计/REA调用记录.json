@@ -1,0 +1,183 @@
+{
+  "open_binary": {
+    "result": {
+      "path": "/Applications/Linkly AI.app/Contents/MacOS/linkly-ai-desktop-v3",
+      "sha256": "43664014eb64f7a4b1d4e0ecfa57018d09a3dd5e81db32f1098f7f26e72bee73",
+      "kind": "executable",
+      "format": "mach-o",
+      "architecture": "arm64"
+    }
+  },
+  "search_strings": {
+    "error": {
+      "code": "cleanup_incomplete",
+      "category": "timeout",
+      "message": "REA timed out waiting for Hopper bridge readiness, which includes initial analysis. Hopper may still be analyzing the target or waiting for a loader, demo, or license dialog. Review the captured launcher outcome and resolve retained cleanup before retrying.",
+      "retryable": false,
+      "remediation": {
+        "action": "Export the Evidence bundle before close_binary clears session records. Let Hopper finish initial analysis or complete its pending dialog, then retry close_binary on this connection so REA can authenticate and close the retained document. If no matching bridge becomes available, manually close the reported document in Hopper, then restart the MCP connection. A helper exit or open:false does not establish that retained cleanup is complete."
+      },
+      "details": {
+        "stage": "launch",
+        "timeout_ms": 120000,
+        "launcher": {
+          "exit_code": 0,
+          "signal": null,
+          "stdout": {
+            "text": "",
+            "bytes": 0,
+            "retained_bytes": 0
+          },
+          "stderr": {
+            "text": "",
+            "bytes": 0,
+            "retained_bytes": 0
+          },
+          "output_closed": true,
+          "diagnostic_truncated": false
+        },
+        "provider_state": "not_started",
+        "retry_action": "retry",
+        "operation": "search_strings",
+        "limit": {
+          "setting": "hopper.startup_timeout_ms",
+          "effective_value": 120000,
+          "source": "default",
+          "unit": "ms",
+          "minimum": 1,
+          "maximum": 2147483647,
+          "applies_at": "next_startup",
+          "agent_editable": true,
+          "scope": "rea-runtime",
+          "update_mode": "runtime",
+          "pending_restart": false
+        },
+        "diagnostics": {
+          "primary_error": {
+            "code": "provider_timeout",
+            "category": "timeout",
+            "message": "REA timed out waiting for Hopper bridge readiness, which includes initial analysis. Hopper may still be analyzing the target or waiting for a loader, demo, or license dialog. Review the captured launcher outcome and resolve retained cleanup before retrying.",
+            "retryable": true,
+            "remediation": {
+              "action": "Review details.launcher and inspect Hopper for ongoing initial analysis or a pending loader, demo, or license dialog. For a large target, use update_analysis_settings with setting hopper.startup_timeout_ms and action set for the next startup attempt without restarting REA, or increase REA_HOPPER_STARTUP_TIMEOUT_MS for future REA processes. Allow at least that long in the MCP client. Resolve retained cleanup before reopening."
+            },
+            "details": {
+              "stage": "startup",
+              "timeout_ms": 120000,
+              "launcher": {
+                "exit_code": 0,
+                "signal": null,
+                "stdout": {
+                  "text": "",
+                  "bytes": 0,
+                  "retained_bytes": 0
+                },
+                "stderr": {
+                  "text": "",
+                  "bytes": 0,
+                  "retained_bytes": 0
+                },
+                "output_closed": true,
+                "diagnostic_truncated": false
+              },
+              "provider_state": "not_started",
+              "retry_action": "retry",
+              "limit": {
+                "setting": "hopper.startup_timeout_ms",
+                "effective_value": 120000,
+                "source": "default",
+                "unit": "ms",
+                "minimum": 1,
+                "maximum": 2147483647,
+                "applies_at": "next_startup",
+                "agent_editable": true,
+                "scope": "rea-runtime",
+                "update_mode": "runtime",
+                "pending_restart": false
+              }
+            }
+          },
+          "cleanup_error": {
+            "code": "cleanup_incomplete",
+            "category": "execution_failure",
+            "message": "Provider cleanup could not be fully confirmed. Review the reported local resources before opening another target.",
+            "retryable": false,
+            "remediation": {
+              "action": "Export the Evidence bundle before close_binary clears session records. Let Hopper finish initial analysis or complete its pending dialog, then retry close_binary on this connection so REA can authenticate and close the retained document. If no matching bridge becomes available, manually close the reported document in Hopper, then restart the MCP connection. A helper exit or open:false does not establish that retained cleanup is complete."
+            },
+            "details": {
+              "provider_id": "hopper",
+              "operation": "close_binary",
+              "cleanup": "incomplete",
+              "resources": [
+                "hopper-document",
+                "/private/tmp/rea-NLq5eS"
+              ],
+              "diagnostics": {
+                "issues": [
+                  {
+                    "resource": "hopper-document",
+                    "reason": "authenticated shutdown acknowledgement was not observed"
+                  },
+                  {
+                    "resource": "/private/tmp/rea-NLq5eS",
+                    "reason": "Private runtime retained because process or native document closure was not confirmed"
+                  }
+                ],
+                "runtime_root": "/private/tmp/rea-NLq5eS",
+                "authenticated_application": "not_observed"
+              },
+              "execution_failure": "execution_failure"
+            }
+          }
+        },
+        "cleanup": "incomplete",
+        "resources": [
+          "hopper-document",
+          "/private/tmp/rea-NLq5eS"
+        ],
+        "cleanup_reason": "Provider cleanup could not be fully confirmed. Review the reported local resources before opening another target.",
+        "execution_failure": "provider_timeout"
+      }
+    }
+  },
+  "close_binary": {
+    "error": {
+      "code": "cleanup_incomplete",
+      "category": "execution_failure",
+      "message": "Provider cleanup could not be fully confirmed. Review the reported local resources before opening another target.",
+      "retryable": false,
+      "remediation": {
+        "action": "Export the Evidence bundle before close_binary clears session records. Let Hopper finish initial analysis or complete its pending dialog, then retry close_binary on this connection so REA can authenticate and close the retained document. If no matching bridge becomes available, manually close the reported document in Hopper, then restart the MCP connection. A helper exit or open:false does not establish that retained cleanup is complete. This connection retains that cleanup. Keep it open; after the reported condition settles or is resolved, call close_binary without snapshot_path and check its result. That call retries the retained cleanup without rerunning the failed analysis, preserves investigation Evidence and Unknown history, and can report cleanup_incomplete again."
+      },
+      "recovery": {
+        "kind": "retry_cleanup",
+        "operation": "close_binary"
+      },
+      "details": {
+        "provider_id": "hopper",
+        "operation": "close_binary",
+        "cleanup": "incomplete",
+        "resources": [
+          "hopper-document",
+          "/private/tmp/rea-NLq5eS"
+        ],
+        "diagnostics": {
+          "issues": [
+            {
+              "resource": "hopper-document",
+              "reason": "authenticated shutdown acknowledgement was not observed"
+            },
+            {
+              "resource": "/private/tmp/rea-NLq5eS",
+              "reason": "Private runtime retained because process or native document closure was not confirmed"
+            }
+          ],
+          "runtime_root": "/private/tmp/rea-NLq5eS",
+          "authenticated_application": "not_observed"
+        },
+        "execution_failure": "execution_failure"
+      }
+    }
+  }
+}
