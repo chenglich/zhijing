@@ -539,7 +539,7 @@ mod tests {
         fs::create_dir(&root).unwrap();
         let root = fs::canonicalize(root).unwrap();
         let fixture = Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("../.audit/06-fixtures/mixed-scanned-native.pdf");
+            .join("../verify/fixtures/mixed-scanned-native.pdf");
         fs::copy(&fixture, root.join("mixed.pdf")).unwrap();
         let original = fs::read(&fixture).unwrap();
         let mut app = super::super::open_app(&dir.path().join("data")).unwrap();
@@ -653,7 +653,7 @@ mod tests {
     #[test]
     fn mixed_pdf_recovers_cached_pages_and_preserves_order() {
         let fixture = Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("../.audit/06-fixtures/mixed-scanned-native.pdf");
+            .join("../verify/fixtures/mixed-scanned-native.pdf");
         let dir = tempfile::tempdir().unwrap();
         let data = dir.path().join("data");
         let root = dir.path().join("source");

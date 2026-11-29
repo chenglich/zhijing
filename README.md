@@ -6,6 +6,8 @@
 
 技术栈：Nuxt 4 / Nuxt UI 4、Rust / Axum、SQLite、Tantivy。代码目录和部分内部包名/环境变量暂保留 `linkly-bs` / `LINKLY_*` 历史命名，不影响仓库名与团队开发流程。
 
+当前验证范围、依赖审计告警与平台边界见 [已知问题](docs/KNOWN-ISSUES.md)。
+
 ## 1. 开发环境
 
 | 必需 | 版本 / 说明 |

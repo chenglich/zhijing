@@ -179,7 +179,7 @@ mod tests {
     fn sparse_native_text_survives_ocr_substitution() {
         let dir = tempfile::tempdir().unwrap();
         let path =
-            Path::new(env!("CARGO_MANIFEST_DIR")).join("../.audit/06-fixtures/short-native.pdf");
+            Path::new(env!("CARGO_MANIFEST_DIR")).join("../verify/fixtures/short-native.pdf");
         let (body, _) = page(&path, 1, true, true, dir.path(), &|| false, &|| false).unwrap();
         assert!(body.contains("pdfindextoken"), "{body}");
     }
