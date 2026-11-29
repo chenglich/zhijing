@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url'
 import { DatabaseSync } from 'node:sqlite'
 
 const project = fileURLToPath(new URL('../', import.meta.url))
-const require = createRequire(resolve(process.env.LINKLY_VERIFY_DEPS ?? '/private/tmp/linkly-bs-browser', 'package.json'))
+const require = createRequire(resolve(process.env.LINKLY_VERIFY_DEPS ?? fileURLToPath(new URL('../../', import.meta.url)), 'package.json'))
 const { chromium } = require('playwright')
 const binary = process.env.LINKLY_VERIFY_BINARY ?? join(project, 'server/target/debug/linkly-server')
 const port = process.env.LINKLY_PHASE06_PORT ?? '17864', base = `http://127.0.0.1:${port}`
@@ -131,7 +131,7 @@ try {
     assert.equal(out.status, 0, out.stderr)
     const ongoingId = await idFor('phase06ongoing')
     await until(() => { const rows = dbRows('SELECT status,cached_pages FROM extraction_meta WHERE document_id=?', ongoingId); assert.equal(rows[0]?.status, 'processing'); assert.ok(rows[0].cached_pages < 16); return rows }, '多页 PDF 正在真实处理')
-    browser = await chromium.launch({ channel: 'chrome', headless: true })
+    browser = await chromium.launch({ channel: process.env.LINKLY_VERIFY_CHANNEL || undefined, headless: true })
     page = await browser.newPage({ viewport: { width: 1400, height: 950 } })
     page.on('pageerror', error => errors.push(error.message))
     await page.goto(base); await openModels()

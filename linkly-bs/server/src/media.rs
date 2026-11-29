@@ -122,10 +122,7 @@ fn project_root() -> PathBuf {
 fn model_dir() -> PathBuf {
     std::env::var_os("LINKLY_ASR_MODEL_DIR")
         .map(PathBuf::from)
-        .unwrap_or_else(|| {
-            PathBuf::from(std::env::var_os("HOME").unwrap_or_default())
-                .join("Library/Application Support/ai.linkly.desktop/data/models/asr/sense-voice")
-        })
+        .unwrap_or_else(|| project_root().parent().unwrap().join("models/sensevoice"))
 }
 
 pub(super) fn extract(

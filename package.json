@@ -1,0 +1,22 @@
+{
+  "name": "zhijing",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24 <25" },
+  "scripts": {
+    "setup": "node scripts/workspace.mjs setup",
+    "dev": "node scripts/workspace.mjs dev",
+    "build": "node scripts/workspace.mjs build",
+    "start": "node scripts/workspace.mjs start",
+    "check": "node scripts/workspace.mjs check",
+    "test": "node scripts/workspace.mjs test",
+    "test:browser": "node linkly-bs/verify/browser.mjs",
+    "test:ui": "node linkly-bs/verify/nuxt-ui-suite.mjs",
+    "models": "node scripts/models.mjs",
+    "models:serve": "node scripts/models.mjs serve",
+    "setup:asr": "node scripts/workspace.mjs asr",
+    "check:repo": "node scripts/check-repo.mjs"
+  },
+  "devDependencies": { "playwright": "1.65.1" }
+}

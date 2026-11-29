@@ -961,6 +961,32 @@ fn read_document(app: &App, id: i64) -> Result<Document, ApiError> {
         processing: jobs::metadata(&app.db, id).map_err(ApiError::internal)?,
     })
 }
+fn allowed_origin(origin: &str, port: &str, dev_origin: Option<&str>) -> bool {
+    if origin == format!("http://127.0.0.1:{port}") || origin == format!("http://localhost:{port}") {
+        return true;
+    }
+    // Development is opt-in and only admits one explicit HTTP loopback origin.
+    dev_origin.is_some_and(|configured| {
+        configured == origin
+            && configured
+                .strip_prefix("http://127.0.0.1:")
+                .or_else(|| configured.strip_prefix("http://localhost:"))
+                .and_then(|value| value.parse::<u16>().ok())
+                .is_some_and(|value| value != 0)
+    })
+}
+
+#[test]
+fn development_origin_does_not_relax_production_origin_checks() {
+    assert!(allowed_origin("http://127.0.0.1:17862", "17862", None));
+    assert!(!allowed_origin("http://127.0.0.1:3000", "17862", None));
+    assert!(allowed_origin("http://127.0.0.1:3000", "17862", Some("http://127.0.0.1:3000")));
+    for origin in ["http://evil.example:3000", "http://127.0.0.1.evil:3000", "http://user@127.0.0.1:3000", "http://127.0.0.1:3000/path", "null", "http://127.0.0.1:0"] {
+        assert!(!allowed_origin(origin, "17862", Some(origin)));
+    }
+    assert!(!allowed_origin("http://127.0.0.1:3001", "17862", Some("http://127.0.0.1:3000")));
+}
+
 async fn check_origin(headers: HeaderMap, request: axum::extract::Request, next: Next) -> Response {
     let port = env::var("LINKLY_PORT").unwrap_or_else(|_| "17861".into());
     let allowed = [format!("127.0.0.1:{port}"), format!("localhost:{port}")];
@@ -974,7 +1000,7 @@ async fn check_origin(headers: HeaderMap, request: axum::extract::Request, next:
         .map(|v| {
             v.to_str()
                 .ok()
-                .map(|v| allowed.iter().any(|host| v == format!("http://{host}")))
+                .map(|v| allowed_origin(v, &port, env::var("LINKLY_DEV_ORIGIN").ok().as_deref()))
                 .unwrap_or(false)
         })
         .unwrap_or(true);

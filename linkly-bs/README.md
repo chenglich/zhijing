@@ -1,5 +1,7 @@
 # Linkly 本机工作台
 
+> 团队开发请先阅读仓库根目录 [README](../README.md)：提供无模型启动、Nuxt热更新、固定模型下载及协作检查。以下保留工作台详细使用和底层接口说明。
+
 浏览器通过本机 Rust 服务访问已登记的目录。SQLite 保存目录、文档状态和语义向量，Tantivy 提供全文检索。支持 Markdown、MDX、TXT、PDF、DOCX、XLSX、UTF-8 CSV、PPTX、UTF-8 HTML/HTM、EPUB、图片及音视频。DOC 和 RTF 使用 macOS 的 `textutil`。各格式提取正文供阅读，原始版式并未完整保留。
 
 添加目录后，文件名先可搜索，正文由后台任务处理。扫描 PDF 逐页 OCR，混合 PDF 按原页序合并文字层与识别文字。音视频优先读取字幕，启用转写后才使用本机语音模型。正文与图片输入限 4 MiB，媒体输入限 64 MiB。超限文件仍可按文件名定位。

@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url'
 import { DatabaseSync } from 'node:sqlite'
 
 const project = fileURLToPath(new URL('../', import.meta.url))
-const require = createRequire(resolve(process.env.LINKLY_VERIFY_DEPS ?? '/private/tmp/linkly-bs-browser', 'package.json'))
+const require = createRequire(resolve(process.env.LINKLY_VERIFY_DEPS ?? fileURLToPath(new URL('../../', import.meta.url)), 'package.json'))
 const { chromium } = require('playwright')
 const binary = join(project, 'server/target/debug/linkly-server')
 const port = process.env.LINKLY_HOME_PORT ?? '17866', base = `http://127.0.0.1:${port}`
@@ -76,7 +76,7 @@ async function newPage() {
   await page.goto(base)
 }
 try {
-  await start(); browser = await chromium.launch({ channel: 'chrome', headless: true }); await newPage()
+  await start(); browser = await chromium.launch({ channel: process.env.LINKLY_VERIFY_CHANNEL || undefined, headless: true }); await newPage()
   await check('01-empty-shell', '空库真实零值、五项引导与全局布局', async () => {
     const [assets, usage, guide] = await Promise.all([api('/api/v1/home/assets'), api('/api/v1/home/usage'), api('/api/v1/home/guide')])
     assert.equal(assets.roots, 0); assert.equal(assets.notes, 0); assert.equal(assets.documents.total, 0)

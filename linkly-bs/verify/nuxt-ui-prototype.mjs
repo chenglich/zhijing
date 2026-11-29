@@ -7,7 +7,7 @@ import { join, resolve } from 'node:path'
 import { tmpdir } from 'node:os'
 import { setTimeout as delay } from 'node:timers/promises'
 const project=fileURLToPath(new URL('../',import.meta.url)),web=join(project,'web')
-const require=createRequire(resolve(process.env.LINKLY_VERIFY_DEPS??'/private/tmp/linkly-bs-browser','package.json'))
+const require=createRequire(resolve(process.env.LINKLY_VERIFY_DEPS??fileURLToPath(new URL('../../',import.meta.url)),'package.json'))
 const {chromium}=require('playwright'),temp=await realpath(await mkdtemp(join(tmpdir(),'linkly-ui-probe-')))
 const evidence=join(project,'.audit/nuxt-ui'),base='http://127.0.0.1:17869'
 let service,browser
@@ -21,7 +21,7 @@ try{
  const child=spawn(join(project,'server/target/debug/linkly-server'),[],{env:{...process.env,LINKLY_PORT:'17869',LINKLY_DATA_DIR:join(temp,'data'),LINKLY_PUBLIC_DIR:join(temp,'.output/public')},stdio:'ignore'})
  service={child,done:new Promise(done=>child.once('close',done))}
  for(let n=0;n<150;n++){if(await fetch(base).then(r=>r.ok,()=>false))break;await delay(100)}
- browser=await chromium.launch({channel:'chrome',headless:true})
+ browser=await chromium.launch({channel:process.env.LINKLY_VERIFY_CHANNEL||undefined,headless:true})
  const page=await browser.newPage({viewport:{width:1200,height:1100}}),errors=[],external=[],requests=[]
  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push(r.url()))
  await page.route('**/*',route=>{const url=new URL(route.request().url());if(!['127.0.0.1','localhost'].includes(url.hostname)&&!['data:','blob:'].includes(url.protocol)){external.push(url.href);return route.abort()}return route.continue()})

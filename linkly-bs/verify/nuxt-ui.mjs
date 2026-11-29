@@ -8,7 +8,7 @@ import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { setTimeout as delay } from 'node:timers/promises'
 const project=fileURLToPath(new URL('../',import.meta.url)),base='http://127.0.0.1:17868'
-const require=createRequire(resolve(process.env.LINKLY_VERIFY_DEPS??'/private/tmp/linkly-bs-browser','package.json'))
+const require=createRequire(resolve(process.env.LINKLY_VERIFY_DEPS??fileURLToPath(new URL('../../',import.meta.url)),'package.json'))
 const {chromium}=require('playwright'),temp=await realpath(await mkdtemp(join(tmpdir(),'linkly-ui-')))
 const evidence=join(project,'.audit/nuxt-ui/evidence'),cases=[],screenshots=[],errors=[],external=[],requests=[]
 const result={verified:false,startedAt:new Date().toISOString(),cases,screenshots,errors,external,limitations:['用户主题已取代原版配色和字体，保留原版功能与布局要素，不进行原版像素一致性宣称。','Google Sans不含中文，中文使用系统字体回退。']}
@@ -32,7 +32,7 @@ try{
  await mkdir(join(temp,'source'));await mkdir(join(temp,'extra'))
  await writeFile(join(temp,'source/guide.md'),'# Theme fixture\nnuxtuithemeorchid35291\n');await writeFile(join(temp,'source/table.csv'),'name,value\norange,9\n')
  root=await api('/api/v1/roots',{path:join(temp,'source')});await api('/api/v1/notes',{body:'# 视觉验收笔记\n#themefixture\n用于字体与组件验证。'})
- browser=await chromium.launch({channel:'chrome',headless:true});page=await browser.newPage({viewport:{width:1440,height:1100}})
+ browser=await chromium.launch({channel:process.env.LINKLY_VERIFY_CHANNEL||undefined,headless:true});page=await browser.newPage({viewport:{width:1440,height:1100}})
  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push(r.url()))
  await page.route('**/*',route=>{const u=new URL(route.request().url());if(!['127.0.0.1','localhost'].includes(u.hostname)&&!['data:','blob:'].includes(u.protocol)){external.push(u.href);return route.abort()}return route.continue()})
  await page.goto(base)

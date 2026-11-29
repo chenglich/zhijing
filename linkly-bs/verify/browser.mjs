@@ -136,7 +136,7 @@ try {
   await start()
   browser = await chromium.launch({
     headless: true,
-    channel: process.env.LINKLY_VERIFY_CHANNEL ?? 'chrome',
+    channel: process.env.LINKLY_VERIFY_CHANNEL || undefined,
   })
   const imageFixture = await browser.newPage({ viewport: { width: 760, height: 260 } })
   await imageFixture.setContent('<body style="margin:24px;background:white;color:black;font: bold 64px Arial"><div>OCR LANTERN</div><div style="font-family:sans-serif">图像识别</div></body>')

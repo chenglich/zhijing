@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url'
 import { createChatProvider } from './fixtures/chat-provider.mjs'
 
 const project = fileURLToPath(new URL('../', import.meta.url))
-const require = createRequire(resolve(process.env.LINKLY_VERIFY_DEPS ?? '/private/tmp/linkly-bs-browser', 'package.json'))
+const require = createRequire(resolve(process.env.LINKLY_VERIFY_DEPS ?? fileURLToPath(new URL('../../', import.meta.url)), 'package.json'))
 const { chromium } = require('playwright')
 const binary = process.env.LINKLY_VERIFY_BINARY ?? join(project, 'server/target/debug/linkly-server')
 const port = String(process.env.LINKLY_PHASE07_PORT ?? 17870)
@@ -214,7 +214,7 @@ try {
     return { session_id: current.id, run_id: first.run_id, events: replay.events.map(event => ({ seq: event.seq, kind: event.kind })), partial: answer(done, first.run_id).body }
   })
 
-  browser = await chromium.launch({ channel: 'chrome', headless: true })
+  browser = await chromium.launch({ channel: process.env.LINKLY_VERIFY_CHANNEL || undefined, headless: true })
   context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, acceptDownloads: true })
   page = await context.newPage()
   page.on('pageerror', error => browserErrors.push(error.stack ?? error.message))

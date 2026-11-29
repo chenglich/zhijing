@@ -10,7 +10,7 @@ import { createInterface } from 'node:readline'
 import { fileURLToPath } from 'node:url'
 import { DatabaseSync } from 'node:sqlite'
 const project = fileURLToPath(new URL('../', import.meta.url))
-const require = createRequire(resolve(process.env.LINKLY_VERIFY_DEPS ?? '/private/tmp/linkly-bs-browser', 'package.json'))
+const require = createRequire(resolve(process.env.LINKLY_VERIFY_DEPS ?? fileURLToPath(new URL('../../', import.meta.url)), 'package.json'))
 const { chromium } = require('playwright')
 const port = process.env.LINKLY_PHASE05_PORT ?? '17863', base = `http://127.0.0.1:${port}`
 const temp = await realpath(await mkdtemp(join(tmpdir(), 'linkly-phase05-')))
@@ -151,7 +151,7 @@ try {
   await until(async () => assert.equal((await owner('/api/v1/privacy/watch/events')).length, 3), '同 inode 截断后更长重写须检查新内容')
   const summary = await owner('/api/v1/privacy/summary?days=30')
   assert.ok(summary.alerts >= 2 && summary.today.checked_files > 500)
-  browser = await chromium.launch({ channel: 'chrome', headless: true })
+  browser = await chromium.launch({ channel: process.env.LINKLY_VERIFY_CHANNEL || undefined, headless: true })
   const page = await browser.newPage({ viewport: { width: 1400, height: 950 } })
   const errors = []; page.on('pageerror', error => errors.push(error.message))
   await page.goto(base)

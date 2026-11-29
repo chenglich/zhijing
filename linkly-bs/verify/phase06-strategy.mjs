@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url'
 import { DatabaseSync } from 'node:sqlite'
 
 const project = fileURLToPath(new URL('../', import.meta.url))
-const require = createRequire(resolve(process.env.LINKLY_VERIFY_DEPS ?? '/private/tmp/linkly-bs-browser', 'package.json'))
+const require = createRequire(resolve(process.env.LINKLY_VERIFY_DEPS ?? fileURLToPath(new URL('../../', import.meta.url)), 'package.json'))
 const { chromium } = require('playwright')
 const binary = process.env.LINKLY_VERIFY_BINARY ?? join(project, 'server/target/debug/linkly-server')
 const port = process.env.LINKLY_STRATEGY_PORT ?? '17865', base = `http://127.0.0.1:${port}`
@@ -120,7 +120,7 @@ try {
   for (const relative of ['.audit/06-fixtures/mixed-scanned-native.pdf', '.audit/06-asr-evidence/synthetic.wav', '.audit/06-asr-evidence/silent-video.mp4']) originalHashes[relative] = hash(await readFile(join(project, relative)))
   result.environment.source_fixture_hashes = originalHashes
   await start(true)
-  browser = await chromium.launch({ channel: 'chrome', headless: true })
+  browser = await chromium.launch({ channel: process.env.LINKLY_VERIFY_CHANNEL || undefined, headless: true })
   page = await browser.newPage({ viewport: { width: 1400, height: 1100 } }); page.on('pageerror', error => errors.push(error.message)); page.on('response', response => { if (response.status() === 200 && response.request().method() === 'POST' && response.url().endsWith('/api/v1/search')) successfulBrowserSearches += 1 }); await page.goto(base)
   await check('01-native', '实际 macOS 主机状态与默认策略', async () => {
     const actual = await until(async () => { const v = await strategy(); assert.equal(v.runtime.source, 'native'); assert.equal(v.runtime.power, 'ac'); assert.equal(typeof v.runtime.idle_seconds, 'number'); return v }, '原生 AC 与 idle')
