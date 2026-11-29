@@ -1,0 +1,27 @@
+[package]
+name = "linkly-server"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+axum = "0.7"
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+regex = "1"
+rusqlite = { version = "0.32", features = ["bundled"] }
+tantivy = "0.22"
+tower-http = { version = "0.5", features = ["fs"] }
+sha2 = "0.10"
+ignore = "0.4.34"
+zip = { version = "4", default-features = false, features = ["deflate"] }
+quick-xml = "0.38"
+
+scraper = { version = "0.24", default-features = false }
+serde_yaml = "0.9"
+tempfile = "3"
+time = { version = "0.3", features = ["formatting", "macros", "parsing"] }
+uuid = { version = "1", features = ["v4"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp", "webp"] }
+base64 = "0.22"
+

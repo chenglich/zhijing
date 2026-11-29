@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "colors": {
+    "primary": "orange",
+    "secondary": "fuchsia",
+    "neutral": "zinc"
+  },
+  "radius": 0.5,
+  "font": {
+    "sans": "Google Sans",
+    "letterSpacing": -0.01
+  },
+  "icons": "heroicons",
+  "style": {
+    "defaults": {
+      "variants": {
+        "buttons": "outline",
+        "inputs": "subtle"
+      }
+    },
+    "tokenShades": {
+      "--ui-bg": {
+        "light": 50
+      },
+      "--ui-bg-muted": {
+        "light": 100
+      },
+      "--ui-text-inverted": {
+        "light": 50
+      },
+      "--ui-text-highlighted": {
+        "dark": 50
+      },
+      "--ui-bg-inverted": {
+        "dark": 50
+      },
+      "--ui-border-inverted": {
+        "dark": 50
+      }
+    }
+  }
+}

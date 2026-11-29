@@ -1,0 +1,6 @@
+/data/
+/server/target/
+/web/node_modules/
+/web/.nuxt/
+/web/.output/
+/.audit/

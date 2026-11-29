@@ -1,0 +1,25 @@
+@theme {
+  --font-sans: "Google Sans Variable", sans-serif;
+}
+
+@layer theme {
+  :root {
+    --ui-radius: 0.5rem;
+  }
+  :root:not(.dark), .light {
+    --ui-bg: var(--ui-color-neutral-50);
+    --ui-bg-muted: var(--ui-color-neutral-100);
+    --ui-text-inverted: var(--ui-color-neutral-50);
+  }
+  .dark {
+    --ui-text-highlighted: var(--ui-color-neutral-50);
+    --ui-bg-inverted: var(--ui-color-neutral-50);
+    --ui-border-inverted: var(--ui-color-neutral-50);
+  }
+}
+
+@layer base {
+  html {
+    letter-spacing: -0.01em;
+  }
+}

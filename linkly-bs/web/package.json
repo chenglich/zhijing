@@ -1,0 +1,28 @@
+{
+  "name": "linkly-local-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "npm run check:ui && nuxt generate",
+    "check:ui": "node scripts/check-ui-policy.mjs",
+    "check:ui:self-test": "node scripts/check-ui-policy.mjs --self-test",
+    "theme:generate": "node scripts/generate-theme.mjs",
+    "typecheck": "nuxt prepare && vue-tsc --noEmit -p .nuxt/tsconfig.app.json && vue-tsc --noEmit -p .nuxt/tsconfig.node.json"
+  },
+  "dependencies": {
+    "@fontsource-variable/google-sans": "5.3.2",
+    "@iconify-json/heroicons": "1.2.3",
+    "@nuxt/ui": "4.12.0",
+    "nuxt": "4.6.4",
+    "tailwindcss": "4.3.5",
+    "vue": "3.5.46"
+  },
+  "devDependencies": {
+    "@babel/parser": "8.1.2",
+    "@vue/compiler-sfc": "3.5.46",
+    "postcss": "8.5.33",
+    "postcss-selector-parser": "7.2.1",
+    "typescript": "5.9.3",
+    "vue-tsc": "3.3.14"
+  }
+}

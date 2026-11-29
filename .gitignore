@@ -1,0 +1,73 @@
+# Local OS/editor state and credentials
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Dependencies, compiled output and Python environments
+node_modules/
+target/
+.nuxt/
+.output/
+dist/
+/linkly-bs/web/dist
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Runtime data, model caches and model weights (never commit)
+/.local/
+/models/
+/linkly-bs/data/
+*.sqlite
+*.sqlite3
+*.db
+*-wal
+*-shm
+*.gguf
+*.onnx
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.tflite
+*.traineddata
+*.h5
+*.hdf5
+*.model
+*.part
+
+# Generated evidence, recordings and machine-specific logs
+.audit/
+.archify/
+.playwright-mcp/
+playwright-report/
+test-results/
+*.log
+*.pid
+coverage/
+
+# Local reference archives and private presentation/test material.
+# Team-facing product/architecture context is maintained under docs/.
+/Linkly复刻设计/
+/Linkly官方文档/
+/Linkly需求分析/
+/宣讲材料/
+/测试用资料文件夹/
+/linkly-bs/01交付与验收报告.md
+/linkly-bs/01交付清单.md
+/linkly-bs/05交付与验收报告.md
+/linkly-bs/05交付清单.md
+/linkly-bs/06交付与验收报告.md
+/linkly-bs/06交付清单.md
+/linkly-bs/06资源策略与界面对齐报告.md
+/linkly-bs/NuxtUI迁移与验收报告.md

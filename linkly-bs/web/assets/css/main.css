@@ -1,0 +1,4 @@
+@import "@fontsource-variable/google-sans";
+@import "tailwindcss";
+@import "@nuxt/ui";
+@import "./theme.generated.css";
