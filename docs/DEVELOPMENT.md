@@ -21,14 +21,19 @@ npm run test:browser
 
 基础浏览器覆盖还涉及图片/Office/PDF。应安装git、zip、Poppler及Tesseract语言包。媒体专项需FFmpeg，真实模型专项需独立本机模型端点和权重。不同测试使用不同HTTP端口不等于隔离共享Ollama；策略观察与其他推理应串行。
 
-phase06、phase06-strategy、pdf-timeout 的样本全部在运行时由 `linkly-bs/verify/fixtures/synthetic-media.mjs` 生成，写入系统临时目录并在结束时删除，**不再依赖 `.audit` 下的私人材料**。已提交的两个 PDF 可用以下命令核对或重新生成，样本说明、工具前提和清理规则见 [fixtures/README](../linkly-bs/verify/fixtures/README.md)。
+phase06、phase06-strategy、pdf-timeout 与 Rust PDF 测试的样本全部由 `linkly-bs/verify/fixtures/synthetic-media.mjs` 生成，**不依赖 `.audit` 下的私人材料**。详细说明、工具前提与逐项清理规则见 [fixtures/README](../linkly-bs/verify/fixtures/README.md)。
 
 ```sh
 node -e "import('./linkly-bs/verify/fixtures/synthetic-media.mjs').then(m => m.writeCommittedPdfs('linkly-bs/verify/fixtures'))"
 node --test linkly-bs/verify/fixtures/committed.test.mjs
 ```
 
-这些专项仍需要模型权重和 Ollama 端点才能跑完真实推理用例；无模型环境会在相应用例处停下，属于“需前提的专项”，不要记作基础验收通过。Rust PDF 测试使用系统临时目录，若 `TMPDIR` 不可写（部分沙箱）需显式指向可写目录再执行 `cargo test`。
+样本位置与清理按专项区分：
+
+- `phase06`、`phase06-strategy`：样本与数据库写在系统临时目录；成功时删除该目录，失败时保留并在 `result.json` 的 `sample_directory` 与终端输出中给出路径。
+- `pdf-timeout`：始终写入被忽略的 `.audit/pdf-timeout/<时间戳>/`，成功或失败都保留，供复核后手动删除。
+
+真实 ASR 用例需要 Piper 语音样本与 SenseVoice 权重。语音由环境变量 `LINKLY_TTS_PYTHON`（Piper 运行时）与 `LINKLY_TTS_VOICE`（`zh_CN-chaowen-medium` voice 文件，CC0）提供，缺一项脚本会直接报错；准备命令见 fixtures/README。真实向量与生成用例另外需要 Ollama 端点。缺少这些前提的用例属于“未验证”，不要记作基础验收通过。Rust PDF 测试使用系统临时目录，若 `TMPDIR` 不可写（部分沙箱）需显式指向可写目录再执行 `cargo test`。
 
 `phase07.mjs` 包含模拟提供者与真实生成模型两类检查，应分别报告；无生成模型时不要把协议结果记作真实模型通过。测试报告生成在忽略的 `.audit/`。
 

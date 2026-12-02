@@ -17,6 +17,7 @@ child.stdout.on('data',b=>appendFile(join(dir,'server.log'),b)); child.stderr.on
 const result={verified:false,rounds:[],startedAt:new Date().toISOString()}
 // 样本在本次运行目录内合成，不读取任何 .audit 私人材料；运行目录整体保留供复核，可随时删除。
 requirePdfTools()
+// 本专项只验证调度与超时，不做识别断言，因此音频用无语音信号即可（不产生、也不校验转写文本）。
 const samples={scanned:mixedScannedNativePdf(),short:COMMITTED_PDFS['short-native.pdf'](),audio:syntheticWav(2),subtitle:srt('batterysubtitlequince46218')}
 result.samples=Object.fromEntries(Object.entries(samples).map(([name,value])=>[name,{bytes:Buffer.byteLength(value),sha256:createHash('sha256').update(value).digest('hex')}]))
 const log=async x=>appendFile(join(dir,'observations.jsonl'),JSON.stringify({at:new Date().toISOString(),...x})+'\n')

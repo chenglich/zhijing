@@ -6,7 +6,7 @@ import { createRequire } from 'node:module'
 import { access, copyFile, mkdtemp, mkdir, readFile, realpath, rm, writeFile } from 'node:fs/promises'
 import { extname, join, resolve } from 'node:path'
 import { tmpdir } from 'node:os'
-import { COMMITTED_PDFS, embedSubtitles, mixedScannedNativePdf, nativePdf, requirePdfTools, silentVideo, srt, syntheticWav } from './fixtures/synthetic-media.mjs'
+import { COMMITTED_PDFS, embedSubtitles, mixedScannedNativePdf, nativePdf, requirePdfTools, silentVideo, SPEECH, speechWav, srt } from './fixtures/synthetic-media.mjs'
 import { setTimeout as delay } from 'node:timers/promises'
 import { fileURLToPath } from 'node:url'
 import { DatabaseSync } from 'node:sqlite'
@@ -113,7 +113,7 @@ function cli(args, input) {
 }
 try {
   await mkdir(sample(''), { recursive: true })
-  const bytes = { 'mixed-scanned-native.pdf': mixedScannedNativePdf(), 'short-native.pdf': COMMITTED_PDFS['short-native.pdf'](), 'synthetic.wav': syntheticWav(2), 'silent-video.mp4': silentVideo(2), 'embedded-subtitle.mp4': embedSubtitles(silentVideo(2), srt('embeddedapricot76391')) }
+  const bytes = { 'mixed-scanned-native.pdf': mixedScannedNativePdf(), 'short-native.pdf': COMMITTED_PDFS['short-native.pdf'](), 'synthetic-speech.wav': speechWav(), 'silent-video.mp4': silentVideo(2), 'embedded-subtitle.mp4': embedSubtitles(silentVideo(2), srt('embeddedapricot76391')) }
   for (const [name, value] of Object.entries(bytes)) { await writeFile(sample(name), value); fixtures[name] = { bytes: value.length, sha256: hash(value) } }
   result.environment = { node: process.version, binary, binary_sha256: hash(await readFile(binary)), frontend_sha256: hash(await readFile(join(project, 'web/.output/public/index.html'))), generator: 'linkly-bs/verify/fixtures/synthetic-media.mjs', fixtures }
   await start(true)
@@ -192,7 +192,7 @@ try {
     await setStrategy({ battery_saver: true }); const power = await host('battery', 121); assert.equal(power.runtime.enhancements_paused, true); assert.equal(power.runtime.pause_reason, 'battery')
     await request('/api/v1/index/enhancements', { ...await request('/api/v1/index/enhancements'), ocr_enabled: true, audio_transcription: true, video_transcription: true }, 'PUT')
     await copyFile(sample('mixed-scanned-native.pdf'), join(fixture, 'aaa_strategy_scanned.pdf'))
-    await copyFile(sample('synthetic.wav'), join(fixture, 'aab_strategy_audio.wav'))
+    await copyFile(sample('synthetic-speech.wav'), join(fixture, 'aab_strategy_audio.wav'))
     await writeFile(join(fixture, 'zzz_strategy_text.txt'), 'batterytextdurian57391\n')
     const nativeToken = 'batterynativepapaya46287 '.repeat(15); await writeFile(join(fixture, 'zzz_strategy_native.pdf'), nativePdf(nativeToken))
     await copyFile(sample('silent-video.mp4'), join(fixture, 'zzz_strategy_subtitle.mp4'))
@@ -213,11 +213,12 @@ try {
     const unknown = await host('unknown', null); assert.equal(unknown.runtime.pause_reason, 'power_unknown'); assert.equal(unknown.runtime.enhancements_paused, true)
     await writeFile(join(fixture, 'zzz_strategy_unknown.txt'), 'unknowntextmulberry89261'); const unknownId = await idFor('zzz_strategy_unknown'); await bodyReady(unknownId, /unknowntextmulberry89261/)
     const resumed = await host('ac', 0); assert.equal(resumed.runtime.enhancements_paused, false)
-    const mixed = await bodyReady(mixedId, /ORCHID/), audio = await bodyReady(audioId, /[\p{L}]/u)
+    const mixed = await bodyReady(mixedId, /ORCHID/), audio = await bodyReady(audioId, /人工智能/)
     assert.equal(mixed.processing.ocr_count, 1)
     const vectors = await until(async () => { const v = await request('/api/v1/models'); assert.ok(v.embedding.indexed > 1); assert.equal(v.embedding.indexed, v.embedding.eligible); return v.embedding }, '恢复语义补齐', 240000)
     assert.ok(dbRows('SELECT count(*) AS n FROM semantic_chunks WHERE document_id=?', textId)[0].n > 0)
-    return { unknown, resumed, unknown_basic_id: unknownId, mixed: mixed.processing, audio: { processing: audio.processing, body: audio.body }, vectors }
+    for (const phrase of SPEECH.phrases) assert.ok(audio.body.includes(phrase), `AC 恢复后转写缺少「${phrase}」：${audio.body}`)
+    return { unknown, resumed, unknown_basic_id: unknownId, mixed: mixed.processing, audio: { processing: audio.processing, body: audio.body, sentence: SPEECH.sentence }, vectors }
   })
   await check('07b-ocr-vector-revision', '已建向量的部分 PDF 回填后使旧向量失效并重建', async () => {
     await enhancements({ ocr_enabled: false })
@@ -276,7 +277,7 @@ try {
     const after = {}; for (const name of Object.keys(fixtures)) after[name] = hash(await readFile(sample(name)))
     assert.deepEqual(after, Object.fromEntries(Object.entries(fixtures).map(([name, value]) => [name, value.sha256])))
     const copies = {}; for (const name of ['aaa_strategy_scanned.pdf', 'aab_strategy_audio.wav', 'zzz_strategy_subtitle.mp4']) copies[name] = hash(await readFile(join(fixture, name)))
-    assert.equal(copies['aaa_strategy_scanned.pdf'], after['mixed-scanned-native.pdf']); assert.equal(copies['aab_strategy_audio.wav'], after['synthetic.wav']); assert.equal(copies['zzz_strategy_subtitle.mp4'], after['silent-video.mp4'])
+    assert.equal(copies['aaa_strategy_scanned.pdf'], after['mixed-scanned-native.pdf']); assert.equal(copies['aab_strategy_audio.wav'], after['synthetic-speech.wav']); assert.equal(copies['zzz_strategy_subtitle.mp4'], after['silent-video.mp4'])
     return { fixtures, copies }
   })
   await check('11-idle-expiry', '实际五分钟空闲后卸载，下一次语义查询可重新加载', async () => {
@@ -320,5 +321,9 @@ try {
   } catch (diagnosticError) { result.diagnostic_error = String(diagnosticError) }
   throw error
 } finally {
-  result.finished_at = new Date().toISOString(); await persist(); await browser?.close(); await stop(); if (result.verified) await rm(temp, { recursive: true, force: true })
+  // 成功时删除本次合成样本，失败时保留现场；两种情况下路径都写进 result.json。
+  result.finished_at = new Date().toISOString(); result.sample_directory = result.verified ? null : temp
+  await persist(); await browser?.close(); await stop()
+  if (result.verified) await rm(temp, { recursive: true, force: true })
+  else console.log(`失败现场已保留：${temp}（复核后由执行者删除）`)
 }

@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto'
 import { spawn, spawnSync } from 'node:child_process'
 import { createRequire } from 'node:module'
 import { access, copyFile, mkdtemp, mkdir, readFile, realpath, rm, writeFile } from 'node:fs/promises'
-import { COMMITTED_PDFS, embedSubtitles, mixedScannedNativePdf, nativePdf, padMedia, requirePdfTools, silentVideo, speechVideo, srt, syntheticWav, TOKENS } from './fixtures/synthetic-media.mjs'
+import { COMMITTED_PDFS, embedSubtitles, mixedScannedNativePdf, nativePdf, padMedia, requirePdfTools, silentVideo, SPEECH, speechVideo, speechWav, srt, TOKENS } from './fixtures/synthetic-media.mjs'
 import { join, resolve } from 'node:path'
 import { tmpdir } from 'node:os'
 import { setTimeout as delay } from 'node:timers/promises'
@@ -70,8 +70,8 @@ async function bodyReady(id, expected) { return until(async () => { const doc = 
 // 在系统临时目录内合成本次运行的样本，结束后随临时目录一起删除；不写 .audit，也不读取任何私人媒体。
 async function buildFixtures() {
   const dir = join(temp, 'fixtures'); await mkdir(dir, { recursive: true })
-  const silent = silentVideo(2), embedded = embedSubtitles(silent, srt('embeddedapricot76391')), speech = speechVideo(silent, syntheticWav(2)), large = padMedia(embedded, 4 * 1024 * 1024)
-  for (const [name, bytes] of Object.entries({ 'mixed-scanned-native.pdf': mixedScannedNativePdf(), 'short-native.pdf': COMMITTED_PDFS['short-native.pdf'](), 'synthetic.wav': syntheticWav(2), 'silent-video.mp4': silent, 'embedded-subtitle.mp4': embedded, 'speech.mp4': speech, 'large-video.mp4': large })) {
+  const silent = silentVideo(2), embedded = embedSubtitles(silent, srt('embeddedapricot76391')), voice = speechWav(), speech = speechVideo(silent, voice), large = padMedia(embedded, 4 * 1024 * 1024)
+  for (const [name, bytes] of Object.entries({ 'mixed-scanned-native.pdf': mixedScannedNativePdf(), 'short-native.pdf': COMMITTED_PDFS['short-native.pdf'](), 'synthetic-speech.wav': voice, 'silent-video.mp4': silent, 'embedded-subtitle.mp4': embedded, 'speech.mp4': speech, 'large-video.mp4': large })) {
     await writeFile(join(dir, name), bytes)
     fixtures[name] = { bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex'), shape: name.endsWith('.pdf') ? 'pdf' : 'media' }
   }
@@ -192,7 +192,7 @@ try {
   })
   await check('合成媒体，关闭 ASR 仍读取字幕并明确标记无音轨', async () => {
     await settings({ audio_transcription: false, video_transcription: false })
-    await copyFile(sample('synthetic.wav'), join(fixture, 'phase06audio.wav'))
+    await copyFile(sample('synthetic-speech.wav'), join(fixture, 'phase06audio.wav'))
     await copyFile(sample('silent-video.mp4'), join(fixture, 'phase06silent.mp4'))
     await copyFile(sample('embedded-subtitle.mp4'), join(fixture, 'phase06embedded.mp4'))
     await copyFile(sample('speech.mp4'), join(fixture, 'phase06speech.mp4'))
@@ -228,12 +228,15 @@ try {
     const checked = await request('/api/v1/models/asr/check', {})
     assert.equal(checked.asr.status, 'ready', JSON.stringify(checked.asr))
     await settings({ audio_transcription: true, video_transcription: true })
+    // 断言固定句子里的两段词，不依赖正弦波的识别幻觉；标点与空白允许差异。
     const doc = await bodyReady(audioId, /人工智能/)
     assert.match(doc.body, /天气/); await until(async () => assert.ok((await search('人工智能')).hits.some(hit => hit.id === audioId)), '音频提交检索索引')
     const agent = await request(`/api/v1/agent/read/${audioId}`, undefined, 'GET', true); assert.match(agent.body, /人工智能/)
+    for (const phrase of SPEECH.phrases) assert.ok(doc.body.includes(phrase), `音频转写缺少「${phrase}」：${doc.body}`)
     const video = await bodyReady(videoId, /人工智能/)
+    for (const phrase of SPEECH.phrases) assert.ok(video.body.includes(phrase), `视频转写缺少「${phrase}」：${video.body}`)
     await until(async () => assert.ok((await search('人工智能')).hits.some(hit => hit.id === videoId)), '视频提交检索索引')
-    return { audio_body: doc.body, video_body: video.body, processing: doc.processing, model: checked.asr }
+    return { audio_body: doc.body, video_body: video.body, processing: doc.processing, model: checked.asr, sentence: SPEECH.sentence }
   })
   await check('字幕编辑使旧词失效并收录新词，重启后仍可读', async () => {
     await writeFile(join(fixture, 'phase06sidecar.srt'), '1\n00:00:00,000 --> 00:00:01,000\nsidecarnewmango21987\n')
@@ -241,7 +244,8 @@ try {
     await bodyReady(sidecarId, /sidecarnewmango21987/)
     await stop(); await start()
     assert.match((await read(sidecarId)).body, /sidecarnewmango21987/)
-    assert.match((await read(audioId)).body, /人工智能/)
+    const persisted = (await read(audioId)).body
+    for (const phrase of SPEECH.phrases) assert.ok(persisted.includes(phrase), `重启后转写缺少「${phrase}」：${persisted}`)
     return { subtitle: (await read(sidecarId)).body, persisted_settings: await request('/api/v1/index/enhancements') }
   })
   await page.goto(base)
@@ -324,7 +328,10 @@ try {
   throw error
 } finally {
   result.finished_at = new Date().toISOString()
+  // 成功时删除本次合成样本；失败时保留现场供复核，路径写入 result.json（与 pdf-timeout 一致）。
+  result.sample_directory = result.verified ? null : temp
   await writeFile(join(evidence, 'result.json'), JSON.stringify(result, null, 2))
   await browser?.close(); await stop()
-  await rm(temp, { recursive: true, force: true })
+  if (result.verified) await rm(temp, { recursive: true, force: true })
+  else console.log(`失败现场已保留：${temp}（复核后由执行者删除）`)
 }
