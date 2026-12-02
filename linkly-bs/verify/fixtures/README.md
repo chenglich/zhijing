@@ -35,7 +35,7 @@
 
 | 项 | 值 |
 | --- | --- |
-| TTS | `piper-tts`（验证版本 1.8.0，要求 `>=1.3,<2`） |
+| TTS | `piper-tts`（验证版本 1.8.0，要求 `>=1.5,<2`；该 voice 的模型卡要求 Piper 1.5+） |
 | 语音 | `zh_CN-chaowen-medium`，训练数据 CC0（[voice-datasets](https://github.com/OHF-Voice/voice-datasets)），模型卡见 [piper-voices](https://huggingface.co/rhasspy/piper-voices) |
 | 模型 SHA-256 | `83a5268616ad0aa2d3e2b67158824b5e23b24e0973473ce28859c059457b824e` |
 | ASR | `sherpa-onnx==1.12.40` + `numpy==2.3.5`，权重按 `scripts/model-manifest.json` 校验下载 |
@@ -46,7 +46,7 @@ Piper 是神经网络 TTS，同一句话在不同运行间**不是**逐字节一
 
 ~~~sh
 # 1. Piper 运行时（含中文音素化依赖）
-python3 -m venv /tmp/piper-tts && /tmp/piper-tts/bin/pip install 'piper-tts>=1.3,<2' unicode_rbnf g2pW sentence_stream
+python3 -m venv /tmp/piper-tts && /tmp/piper-tts/bin/pip install 'piper-tts>=1.5,<2' unicode_rbnf g2pW sentence_stream
 
 # 2. voice 文件（CC0；下载后核对上面的 SHA-256）
 curl -LO https://huggingface.co/rhasspy/piper-voices/resolve/main/zh/zh_CN/chaowen/medium/zh_CN-chaowen-medium.onnx
@@ -86,7 +86,7 @@ import('./linkly-bs/verify/fixtures/synthetic-media.mjs').then(async m => {
   const dir = await mkdtemp(join(tmpdir(), 'linkly-samples-'))
   await writeFile(join(dir, 'mixed-scanned-native.pdf'), m.mixedScannedNativePdf())
   await writeFile(join(dir, 'silent.mp4'), m.silentVideo())
-  await writeFile(join(dir, 'speech.wav'), m.speechWav())          # 需要 LINKLY_TTS_* 前提
+  await writeFile(join(dir, 'speech.wav'), m.speechWav()) // 需要 LINKLY_TTS_PYTHON 与 LINKLY_TTS_VOICE
   await writeFile(join(dir, 'embedded.mp4'), m.embedSubtitles(m.silentVideo(), m.srt('embeddedapricot76391')))
   console.log(dir)
 })"

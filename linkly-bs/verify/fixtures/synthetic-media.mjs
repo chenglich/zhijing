@@ -117,7 +117,8 @@ export const SPEECH = {
   voice: 'zh_CN-chaowen-medium',
   // voice 文件哈希与 Piper 版本，用于判断样本是否来自同一套工具。
   model_sha256: '83a5268616ad0aa2d3e2b67158824b5e23b24e0973473ce28859c059457b824e',
-  tooling: { package: 'piper-tts', verified: '1.8.0', requirement: 'piper-tts>=1.3,<2' },
+  // chaowen 的模型卡要求 Piper 1.5+（pinyin 音素化），最低版本按模型卡而不是按本机装到的版本。
+  tooling: { package: 'piper-tts', verified: '1.8.0', requirement: 'piper-tts>=1.5,<2' },
 }
 
 // Piper 运行时（含 phonemizer 依赖）与 voice 文件通过环境变量指定，避免脚本猜测本机路径。
