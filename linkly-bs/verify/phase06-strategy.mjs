@@ -6,6 +6,7 @@ import { createRequire } from 'node:module'
 import { access, copyFile, mkdtemp, mkdir, readFile, realpath, rm, writeFile } from 'node:fs/promises'
 import { extname, join, resolve } from 'node:path'
 import { tmpdir } from 'node:os'
+import { COMMITTED_PDFS, embedSubtitles, mixedScannedNativePdf, nativePdf, requirePdfTools, silentVideo, srt, syntheticWav } from './fixtures/synthetic-media.mjs'
 import { setTimeout as delay } from 'node:timers/promises'
 import { fileURLToPath } from 'node:url'
 import { DatabaseSync } from 'node:sqlite'
@@ -24,7 +25,10 @@ const cases = [], screenshots = [], errors = []
 const result = { verified: false, started_at: new Date().toISOString(), port, cases, screenshots, browser_errors: errors, limitations: ['电池与空闲边界转换来自显式 fixture，未进行物理电源切换。', '验证调度决策和可观察工作，不将工作单元间隔解释为吞吐性能。', '在途陈旧结果的提交门控由后端专项测试补证，本脚本不声称制造了确定性推理竞争。'] }
 let service, browser, page, token, peopleId, mixedId, audioId, nativeId, textId, subtitleId
 let successfulBrowserSearches = 0
-const originalHashes = {}
+const fixtures = {}
+// 样本在本机临时目录合成，不读取任何 .audit 私人样本；同一目录结束后整体删除。
+const sample = name => join(temp, 'fixtures', name)
+requirePdfTools()
 await Promise.all([mkdir(fixture), mkdir(evidence, { recursive: true }), access(binary)])
 assert.equal(await fetch(base).then(() => true, () => false), false, '验收端口已被占用')
 
@@ -97,14 +101,6 @@ async function uiSearch(query) {
   await response.json(); await until(async () => assert.equal(await page.getByTestId('search-submit').isEnabled(), true), '当前搜索完成')
   await page.getByText(`“${query}” 的结果`, { exact: true }).waitFor(); await page.getByTestId('search-result').first().waitFor()
 }
-function nativePdf(text) {
-  const stream = `BT /F1 14 Tf 12 76 Td (${text}) Tj ET`
-  const objects = ['<< /Type /Catalog /Pages 2 0 R >>', '<< /Type /Pages /Kids [3 0 R] /Count 1 >>', '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 500 120] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>', `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`]
-  let pdf = '%PDF-1.4\n'; const offsets = []
-  for (const object of objects) { offsets.push(pdf.length); pdf += `${offsets.length} 0 obj\n${object}\nendobj\n` }
-  const xref = pdf.length; pdf += 'xref\n0 6\n0000000000 65535 f \n' + offsets.map(offset => String(offset).padStart(10, '0') + ' 00000 n \n').join('')
-  return pdf + `trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`
-}
 async function modelPs() { const r = await fetch(endpoint + '/api/ps'); assert.equal(r.status, 200); return r.json() }
 function cli(args, input) {
   return new Promise((done, reject) => {
@@ -116,9 +112,10 @@ function cli(args, input) {
   })
 }
 try {
-  result.environment = { node: process.version, binary, binary_sha256: hash(await readFile(binary)), frontend_sha256: hash(await readFile(join(project, 'web/.output/public/index.html'))) }
-  for (const relative of ['.audit/06-fixtures/mixed-scanned-native.pdf', '.audit/06-asr-evidence/synthetic.wav', '.audit/06-asr-evidence/silent-video.mp4']) originalHashes[relative] = hash(await readFile(join(project, relative)))
-  result.environment.source_fixture_hashes = originalHashes
+  await mkdir(sample(''), { recursive: true })
+  const bytes = { 'mixed-scanned-native.pdf': mixedScannedNativePdf(), 'short-native.pdf': COMMITTED_PDFS['short-native.pdf'](), 'synthetic.wav': syntheticWav(2), 'silent-video.mp4': silentVideo(2), 'embedded-subtitle.mp4': embedSubtitles(silentVideo(2), srt('embeddedapricot76391')) }
+  for (const [name, value] of Object.entries(bytes)) { await writeFile(sample(name), value); fixtures[name] = { bytes: value.length, sha256: hash(value) } }
+  result.environment = { node: process.version, binary, binary_sha256: hash(await readFile(binary)), frontend_sha256: hash(await readFile(join(project, 'web/.output/public/index.html'))), generator: 'linkly-bs/verify/fixtures/synthetic-media.mjs', fixtures }
   await start(true)
   browser = await chromium.launch({ channel: process.env.LINKLY_VERIFY_CHANNEL || undefined, headless: true })
   page = await browser.newPage({ viewport: { width: 1400, height: 1100 } }); page.on('pageerror', error => errors.push(error.message)); page.on('response', response => { if (response.status() === 200 && response.request().method() === 'POST' && response.url().endsWith('/api/v1/search')) successfulBrowserSearches += 1 }); await page.goto(base)
@@ -194,11 +191,11 @@ try {
   await check('06-battery-basic', '合成电池暂停 OCR、ASR、后台语义且基础链路不停', async () => {
     await setStrategy({ battery_saver: true }); const power = await host('battery', 121); assert.equal(power.runtime.enhancements_paused, true); assert.equal(power.runtime.pause_reason, 'battery')
     await request('/api/v1/index/enhancements', { ...await request('/api/v1/index/enhancements'), ocr_enabled: true, audio_transcription: true, video_transcription: true }, 'PUT')
-    await copyFile(join(project, '.audit/06-fixtures/mixed-scanned-native.pdf'), join(fixture, 'aaa_strategy_scanned.pdf'))
-    await copyFile(join(project, '.audit/06-asr-evidence/synthetic.wav'), join(fixture, 'aab_strategy_audio.wav'))
+    await copyFile(sample('mixed-scanned-native.pdf'), join(fixture, 'aaa_strategy_scanned.pdf'))
+    await copyFile(sample('synthetic.wav'), join(fixture, 'aab_strategy_audio.wav'))
     await writeFile(join(fixture, 'zzz_strategy_text.txt'), 'batterytextdurian57391\n')
     const nativeToken = 'batterynativepapaya46287 '.repeat(15); await writeFile(join(fixture, 'zzz_strategy_native.pdf'), nativePdf(nativeToken))
-    await copyFile(join(project, '.audit/06-asr-evidence/silent-video.mp4'), join(fixture, 'zzz_strategy_subtitle.mp4'))
+    await copyFile(sample('silent-video.mp4'), join(fixture, 'zzz_strategy_subtitle.mp4'))
     await writeFile(join(fixture, 'zzz_strategy_subtitle.srt'), '1\n00:00:00,000 --> 00:00:01,000\nbatterysubtitlequince46218\n')
     mixedId = await idFor('aaa_strategy_scanned'); audioId = await idFor('aab_strategy_audio'); textId = await idFor('zzz_strategy_text'); nativeId = await idFor('zzz_strategy_native'); subtitleId = await idFor('zzz_strategy_subtitle')
     const text = await bodyReady(textId, /batterytextdurian57391/), native = await bodyReady(nativeId, /batterynativepapaya46287/), subtitle = await bodyReady(subtitleId, /batterysubtitlequince46218/)
@@ -224,7 +221,7 @@ try {
   })
   await check('07b-ocr-vector-revision', '已建向量的部分 PDF 回填后使旧向量失效并重建', async () => {
     await enhancements({ ocr_enabled: false })
-    await copyFile(join(project, '.audit/06-fixtures/mixed-scanned-native.pdf'), join(fixture, 'strategy-vector-backfill.pdf'))
+    await copyFile(sample('mixed-scanned-native.pdf'), join(fixture, 'strategy-vector-backfill.pdf'))
     const id = await idFor('strategy-vector-backfill')
     const partial = await until(async () => { const doc = await read(id); assert.equal(doc.processing.status, 'partial'); assert.equal(doc.processing.error_code, 'OCR_DISABLED'); return doc }, '先形成可索引部分正文')
     const before = await until(() => { const rows = dbRows('SELECT d.revision,s.revision AS indexed_revision,s.body_hash FROM documents d JOIN semantic_documents s ON s.document_id=d.id WHERE d.id=?', id); assert.equal(rows.length, 1); assert.equal(rows[0].revision, rows[0].indexed_revision); return rows[0] }, '部分正文真实向量已建立', 120000)
@@ -275,12 +272,12 @@ try {
     await page.reload(); await uiSearch('batterytextdurian57391')
     return { saved, after_restart: await strategy(), cli: output, mcp: answer }
   })
-  await check('10-source-integrity', '原始 PDF、媒体与临时副本内容校验', async () => {
-    const after = {}; for (const relative of Object.keys(originalHashes)) after[relative] = hash(await readFile(join(project, relative)))
-    assert.deepEqual(after, originalHashes)
+  await check('10-source-integrity', '合成样本与临时副本内容校验', async () => {
+    const after = {}; for (const name of Object.keys(fixtures)) after[name] = hash(await readFile(sample(name)))
+    assert.deepEqual(after, Object.fromEntries(Object.entries(fixtures).map(([name, value]) => [name, value.sha256])))
     const copies = {}; for (const name of ['aaa_strategy_scanned.pdf', 'aab_strategy_audio.wav', 'zzz_strategy_subtitle.mp4']) copies[name] = hash(await readFile(join(fixture, name)))
-    assert.equal(copies['aaa_strategy_scanned.pdf'], after['.audit/06-fixtures/mixed-scanned-native.pdf']); assert.equal(copies['aab_strategy_audio.wav'], after['.audit/06-asr-evidence/synthetic.wav']); assert.equal(copies['zzz_strategy_subtitle.mp4'], after['.audit/06-asr-evidence/silent-video.mp4'])
-    return { originals_before: originalHashes, originals_after: after, copies }
+    assert.equal(copies['aaa_strategy_scanned.pdf'], after['mixed-scanned-native.pdf']); assert.equal(copies['aab_strategy_audio.wav'], after['synthetic.wav']); assert.equal(copies['zzz_strategy_subtitle.mp4'], after['silent-video.mp4'])
+    return { fixtures, copies }
   })
   await check('11-idle-expiry', '实际五分钟空闲后卸载，下一次语义查询可重新加载', async () => {
     await until(async () => { const value = await request('/api/v1/models'); assert.equal(value.embedding.indexed, value.embedding.eligible) }, '空闲前后台索引全部完成', 180000)
