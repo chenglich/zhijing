@@ -1,6 +1,6 @@
 # 已知边界与待处理项
 
-更新日期：2026-11-29。
+更新日期：2026-12-02。
 
 ## 前端间接依赖审计
 
@@ -18,4 +18,6 @@
 - 原生 Windows、麒麟与无 AVX2 目标 CPU 尚未完成此次启动流程的兼容验收。WSL2 是 Windows 推荐开发方式。
 - 仓库包含已授权的 `docs/`、`Linkly复刻设计/`、`Linkly需求分析/` 文档及需求截图；不包含原客户端、原运行数据库、测试原件、官方文档归档及宣讲材料。历史 REA 记录里的本机路径仅用于证据追溯。
 - main 分支保护、团队成员及审阅权限由仓库负责人按团队政策设置，本轮没有修改。
-- 历史 phase06、phase06-strategy、pdf-timeout 专项脚本还引用 `.audit` 下语音/视频或旧 PDF 证据，不属于新克隆即可执行的基础验收；后续需将其样本生成也迁入正式测试输入。基础 `npm test`、`npm run test:browser` 使用仓库内合成输入或运行时生成输入。
+- phase06、phase06-strategy、pdf-timeout 与 Rust PDF 测试的样本已统一改为可再生产品：PDF 由 `linkly-bs/verify/fixtures/synthetic-media.mjs` 生成并在提交前逐字节固定，媒体在运行时由 ffmpeg 合成，脚本不再读取 `.audit`。这些专项因此不再依赖私人材料，但仍需本机安装 Poppler、Tesseract（`chi_sim`、`eng`）与 FFmpeg，且真实模型相关用例（ASR、向量、生成）仍需模型权重与共享 Ollama 端点，属于“需前提的专项”而非基础验收。前提与清理规则见 `linkly-bs/verify/fixtures/README.md`。
+- 扫描页合成样本（`mixed-scanned-native.pdf` 第 1 页）用内嵌的 Inter 字体（SIL OFL）在纯 JavaScript 中渲染，只含固定测试词，不含任何真实扫描件片段；OCR 词表与位置与历史样本一致。生成器对布局、字体和编码做逐字节固定，但 JPEG 部分由本机 ffmpeg 编码，不同 ffmpeg 版本会得到不同字节，专项按“页面方法 + 可观察结果”判定，不比对媒体哈希。
+- `cargo test` 的 PDF 用例依赖系统临时目录可写（`tempfile`）。在把 `TMPDIR` 指向沙箱不可写目录的环境中运行时会报 `OCR_FAILED`，这不是样本问题；请用 `TMPDIR=<可写目录> cargo test` 复跑。

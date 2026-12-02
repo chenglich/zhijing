@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto'
 import { spawn, spawnSync } from 'node:child_process'
 import { createRequire } from 'node:module'
 import { access, copyFile, mkdtemp, mkdir, readFile, realpath, rm, writeFile } from 'node:fs/promises'
+import { COMMITTED_PDFS, embedSubtitles, mixedScannedNativePdf, nativePdf, padMedia, requirePdfTools, silentVideo, SPEECH, speechVideo, speechWav, srt, TOKENS } from './fixtures/synthetic-media.mjs'
 import { join, resolve } from 'node:path'
 import { tmpdir } from 'node:os'
 import { setTimeout as delay } from 'node:timers/promises'
@@ -18,6 +19,11 @@ const evidence = join(project, '.audit/06-evidence')
 const temp = await realpath(await mkdtemp(join(tmpdir(), 'linkly-phase06-')))
 const fixture = join(temp, 'sources'), data = join(temp, 'data')
 const cases = [], screenshots = [], errors = []
+// 样本由 fixtures/synthetic-media.mjs 在本机合成，不读取任何 .audit 私人样本。
+requirePdfTools()
+const fixtures = {}
+const sample = name => join(temp, 'fixtures', name)
+const generatedAt = new Date().toISOString()
 const result = { verified: false, started_at: new Date().toISOString(), port, cases, screenshots, browser_errors: errors }
 let service, browser, token, page
 await Promise.all([mkdir(fixture), mkdir(evidence, { recursive: true }), access(binary)])
@@ -61,16 +67,16 @@ async function settings(patch) { return request('/api/v1/index/enhancements', { 
 function dbRows(query, ...args) { const db = new DatabaseSync(join(data, 'linkly.sqlite3'), { readOnly: true }); try { return db.prepare(query).all(...args) } finally { db.close() } }
 async function idFor(query) { return until(async () => { const hit = (await search(query)).hits.find(hit => hit.kind === 'filename' && hit.title.toLowerCase().includes(query.toLowerCase())); assert.ok(hit, query); return hit.id }, `文件名可搜 ${query}`) }
 async function bodyReady(id, expected) { return until(async () => { const doc = await read(id); assert.match(doc.body, expected); assert.equal(doc.processing.status, 'complete'); return doc }, `正文完成 ${id}`, 120000) }
-function nativePdf(text) {
-  const stream = `BT /F1 14 Tf 12 76 Td (${text}) Tj ET`
-  const objects = ['<< /Type /Catalog /Pages 2 0 R >>', '<< /Type /Pages /Kids [3 0 R] /Count 1 >>', '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 500 120] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>', `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`]
-  let pdf = '%PDF-1.4\n'; const offsets = []
-  for (const object of objects) { offsets.push(pdf.length); pdf += `${offsets.length} 0 obj\n${object}\nendobj\n` }
-  const xref = pdf.length
-  pdf += 'xref\n0 6\n0000000000 65535 f \n' + offsets.map(offset => String(offset).padStart(10, '0') + ' 00000 n \n').join('')
-  return pdf + `trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`
+// 在系统临时目录内合成本次运行的样本，结束后随临时目录一起删除；不写 .audit，也不读取任何私人媒体。
+async function buildFixtures() {
+  const dir = join(temp, 'fixtures'); await mkdir(dir, { recursive: true })
+  const silent = silentVideo(2), embedded = embedSubtitles(silent, srt('embeddedapricot76391')), voice = speechWav(), speech = speechVideo(silent, voice), large = padMedia(embedded, 4 * 1024 * 1024)
+  for (const [name, bytes] of Object.entries({ 'mixed-scanned-native.pdf': mixedScannedNativePdf(), 'short-native.pdf': COMMITTED_PDFS['short-native.pdf'](), 'synthetic-speech.wav': voice, 'silent-video.mp4': silent, 'embedded-subtitle.mp4': embedded, 'speech.mp4': speech, 'large-video.mp4': large })) {
+    await writeFile(join(dir, name), bytes)
+    fixtures[name] = { bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex'), shape: name.endsWith('.pdf') ? 'pdf' : 'media' }
+  }
+  return fixtures
 }
-function ffmpeg(args) { const out = spawnSync('ffmpeg', ['-v', 'error', '-y', ...args], { encoding: 'utf8', timeout: 30000 }); assert.equal(out.status, 0, out.stderr) }
 async function shot(name) { await page.screenshot({ path: join(evidence, name), fullPage: true }); screenshots.push(name) }
 async function openModels() { await page.getByTestId('shell-footer').getByRole('button', { name: '索引管理', exact: true }).click(); await page.getByRole('navigation', { name: '索引管理页签' }).getByRole('button', { name: '索引', exact: true }).click(); await page.getByTestId('enhancement-ocr').waitFor() }
 async function uiSearch(query) {
@@ -87,8 +93,8 @@ async function uiSearch(query) {
 }
 let mixedId, backfillId, audioId, videoId, silentId, subtitleId, sidecarId
 try {
-  result.environment = { node: process.version, binary, binary_sha256: createHash('sha256').update(await readFile(binary)).digest('hex'), fixtures: {} }
-  for (const relative of ['.audit/06-fixtures/mixed-scanned-native.pdf', '.audit/06-asr-evidence/synthetic.wav', '.audit/06-asr-evidence/silent-video.mp4']) result.environment.fixtures[relative] = createHash('sha256').update(await readFile(join(project, relative))).digest('hex')
+  await buildFixtures()
+  result.environment = { node: process.version, binary, binary_sha256: createHash('sha256').update(await readFile(binary)).digest('hex'), generated_at: generatedAt, generator: 'linkly-bs/verify/fixtures/synthetic-media.mjs', fixtures }
   await start()
   await request('/api/v1/models/embedding', { enabled: false }, 'PUT')
   const source = await request('/api/v1/roots', { path: fixture })
@@ -97,7 +103,7 @@ try {
   token = (await request('/api/v1/agent/token', {})).token
   await check('PDF 文件名先于正文可搜，暂停后无正文', async () => {
     await request('/api/v1/index/actions', { action: 'pause' })
-    await copyFile(join(project, '.audit/06-fixtures/mixed-scanned-native.pdf'), join(fixture, 'phase06mixed.pdf'))
+    await copyFile(sample('mixed-scanned-native.pdf'), join(fixture, 'phase06mixed.pdf'))
     mixedId = await idFor('phase06mixed')
     assert.equal((await search('ORCHID')).hits.length, 0)
     assert.equal((await agentSearch('phase06mixed')).hits[0].char_count, 0)
@@ -119,14 +125,14 @@ try {
     return { cached_before_restart: cached.map(({ body, ...row }) => row), processing: doc.processing, body: doc.body }
   })
   await check('短原生 PDF 正文补充 OCR 时仍保留原始文字', async () => {
-    await writeFile(join(fixture, 'phase06shortnative.pdf'), nativePdf('pdfindextoken'))
+    await copyFile(sample('short-native.pdf'), join(fixture, 'phase06shortnative.pdf'))
     const id = await idFor('phase06shortnative')
     const doc = await bodyReady(id, /pdfindextoken/)
     await until(async () => assert.ok((await search('pdfindextoken')).hits.some(hit => hit.id === id)), '短原生 PDF 原始正文可搜')
     return { id, body: doc.body, processing: doc.processing }
   })
   await check('PDF 解析期间 Chrome 可切换页面且状态 API 响应', async () => {
-    const mixed = join(project, '.audit/06-fixtures/mixed-scanned-native.pdf')
+    const mixed = sample('mixed-scanned-native.pdf')
     const out = spawnSync('pdfunite', [...Array(8).fill(mixed), join(fixture, 'phase06ongoing.pdf')], { encoding: 'utf8', timeout: 30000 })
     assert.equal(out.status, 0, out.stderr)
     const ongoingId = await idFor('phase06ongoing')
@@ -144,7 +150,7 @@ try {
     return { status_during_browser_navigation: status, completed: complete.processing }
   })
   await check('PDF 超过 100 页明确记录 PAGE_LIMIT', async () => {
-    const mixed = join(project, '.audit/06-fixtures/mixed-scanned-native.pdf')
+    const mixed = sample('mixed-scanned-native.pdf')
     const out = spawnSync('pdfunite', [...Array(51).fill(mixed), join(fixture, 'phase06overlimit.pdf')], { encoding: 'utf8', timeout: 30000 })
     assert.equal(out.status, 0, out.stderr)
     const id = await idFor('phase06overlimit')
@@ -165,7 +171,7 @@ try {
   })
   await check('关闭 OCR 保留原生页，重启后开启自动补齐扫描页', async () => {
     await settings({ ocr_enabled: false })
-    await copyFile(join(project, '.audit/06-fixtures/mixed-scanned-native.pdf'), join(fixture, 'phase06backfill.pdf'))
+    await copyFile(sample('mixed-scanned-native.pdf'), join(fixture, 'phase06backfill.pdf'))
     backfillId = await idFor('phase06backfill')
     const partial = await until(async () => { const doc = await read(backfillId); assert.equal(doc.processing.error_code, 'OCR_DISABLED'); assert.match(doc.body, /PEACH/); assert.ok(!doc.body.includes('ORCHID')); return doc }, 'OCR 关闭产生部分正文')
     await stop(); await start(); assert.equal((await request('/api/v1/index/enhancements')).ocr_enabled, false)
@@ -184,28 +190,28 @@ try {
     assert.ok(!doc.body.includes('ORCHID')); await until(async () => assert.equal((await search('replacementcobalt94731')).hits[0]?.id, mixedId), '替换 PDF 提交检索索引')
     return { revision: doc.revision, processing: doc.processing, body: doc.body }
   })
-  await check('真实媒体，关闭 ASR 仍读取字幕并明确标记无音轨', async () => {
+  await check('合成媒体，关闭 ASR 仍读取字幕并明确标记无音轨', async () => {
     await settings({ audio_transcription: false, video_transcription: false })
-    await copyFile(join(project, '.audit/06-asr-evidence/synthetic.wav'), join(fixture, 'phase06audio.wav'))
-    await copyFile(join(project, '.audit/06-asr-evidence/silent-video.mp4'), join(fixture, 'phase06silent.mp4'))
-    const subs = join(temp, 'embedded.srt'); await writeFile(subs, '1\n00:00:00,000 --> 00:00:01,000\nembeddedapricot76391\n')
-    ffmpeg(['-i', join(fixture, 'phase06silent.mp4'), '-i', subs, '-c:v', 'copy', '-c:s', 'mov_text', join(fixture, 'phase06embedded.mp4')])
-    await copyFile(join(fixture, 'phase06silent.mp4'), join(fixture, 'phase06sidecar.mp4'))
-    await writeFile(join(fixture, 'phase06sidecar.srt'), '1\n00:00:00,000 --> 00:00:01,000\nsidecaroldplum86273\n')
-    ffmpeg(['-i', join(fixture, 'phase06silent.mp4'), '-i', join(fixture, 'phase06audio.wav'), '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', '-c:a', 'aac', join(fixture, 'phase06speech.mp4')])
-    const mediaBytes = await readFile(join(fixture, 'phase06embedded.mp4'))
-    const freeBox = Buffer.alloc(4 * 1024 * 1024 + 8); freeBox.writeUInt32BE(freeBox.length); freeBox.write('free', 4)
-    await writeFile(join(fixture, 'phase06large.mp4'), Buffer.concat([mediaBytes, freeBox]))
+    await copyFile(sample('synthetic-speech.wav'), join(fixture, 'phase06audio.wav'))
+    await copyFile(sample('silent-video.mp4'), join(fixture, 'phase06silent.mp4'))
+    await copyFile(sample('embedded-subtitle.mp4'), join(fixture, 'phase06embedded.mp4'))
+    await copyFile(sample('speech.mp4'), join(fixture, 'phase06speech.mp4'))
+    await copyFile(sample('silent-video.mp4'), join(fixture, 'phase06sidecar.mp4'))
+    await writeFile(join(fixture, 'phase06sidecar.srt'), srt('sidecaroldplum86273'))
+    await copyFile(sample('large-video.mp4'), join(fixture, 'phase06large.mp4'))
+    const mediaBytes = await readFile(sample('large-video.mp4'))
+    // 4 MiB 以上的媒体仍应完整读取字幕（不触发媒体体积上限），而不是被裁断或整条失败。
     const largeId = await idFor('phase06large')
-    assert.match((await bodyReady(largeId, /embeddedapricot76391/)).body, /embeddedapricot76391/)
+    const large = await bodyReady(largeId, /embeddedapricot76391/)
+    assert.equal(large.processing.status, 'complete')
     audioId = await idFor('phase06audio'); videoId = await idFor('phase06speech'); silentId = await idFor('phase06silent'); subtitleId = await idFor('phase06embedded'); sidecarId = await idFor('phase06sidecar')
     await until(() => { const rows = dbRows('SELECT document_id,error_code FROM extraction_meta WHERE document_id IN (?,?,?) ORDER BY document_id', audioId, videoId, silentId); assert.ok(rows.some(row => row.document_id === audioId && row.error_code === 'ASR_DISABLED')); assert.ok(rows.some(row => row.document_id === videoId && row.error_code === 'ASR_DISABLED')); assert.ok(rows.some(row => row.document_id === silentId && row.error_code === 'NO_AUDIO')); return rows }, 'ASR_DISABLED 与 NO_AUDIO')
     const embedded = await bodyReady(subtitleId, /embeddedapricot76391/)
     const sidecar = await bodyReady(sidecarId, /sidecaroldplum86273/)
-    return { embedded: embedded.body, sidecar: sidecar.body, large_media_bytes: mediaBytes.length + freeBox.length, large_media_id: largeId, failures: dbRows('SELECT document_id,status,error_code FROM extraction_meta WHERE document_id IN (?,?,?)', audioId, videoId, silentId) }
+    return { embedded: embedded.body, sidecar: sidecar.body, large_media_bytes: mediaBytes.length, large_media_id: largeId, large_media_processing: large.processing, failures: dbRows('SELECT document_id,status,error_code FROM extraction_meta WHERE document_id IN (?,?,?)', audioId, videoId, silentId) }
   })
   await check('无效 SRT 不挡有效 VTT，VTT 修改使旧词失效', async () => {
-    await copyFile(join(project, '.audit/06-asr-evidence/silent-video.mp4'), join(fixture, 'phase06vttfallback.mp4'))
+    await copyFile(sample('silent-video.mp4'), join(fixture, 'phase06vttfallback.mp4'))
     await writeFile(join(fixture, 'phase06vttfallback.srt'), 'invalid synthetic subtitle')
     const vtt = join(fixture, 'phase06vttfallback.vtt')
     await writeFile(vtt, 'WEBVTT\n\n00:00:00.000 --> 00:00:01.000\nvttoldnectarine98431\n')
@@ -222,12 +228,15 @@ try {
     const checked = await request('/api/v1/models/asr/check', {})
     assert.equal(checked.asr.status, 'ready', JSON.stringify(checked.asr))
     await settings({ audio_transcription: true, video_transcription: true })
+    // 断言固定句子里的两段词，不依赖正弦波的识别幻觉；标点与空白允许差异。
     const doc = await bodyReady(audioId, /人工智能/)
     assert.match(doc.body, /天气/); await until(async () => assert.ok((await search('人工智能')).hits.some(hit => hit.id === audioId)), '音频提交检索索引')
     const agent = await request(`/api/v1/agent/read/${audioId}`, undefined, 'GET', true); assert.match(agent.body, /人工智能/)
+    for (const phrase of SPEECH.phrases) assert.ok(doc.body.includes(phrase), `音频转写缺少「${phrase}」：${doc.body}`)
     const video = await bodyReady(videoId, /人工智能/)
+    for (const phrase of SPEECH.phrases) assert.ok(video.body.includes(phrase), `视频转写缺少「${phrase}」：${video.body}`)
     await until(async () => assert.ok((await search('人工智能')).hits.some(hit => hit.id === videoId)), '视频提交检索索引')
-    return { audio_body: doc.body, video_body: video.body, processing: doc.processing, model: checked.asr }
+    return { audio_body: doc.body, video_body: video.body, processing: doc.processing, model: checked.asr, sentence: SPEECH.sentence }
   })
   await check('字幕编辑使旧词失效并收录新词，重启后仍可读', async () => {
     await writeFile(join(fixture, 'phase06sidecar.srt'), '1\n00:00:00,000 --> 00:00:01,000\nsidecarnewmango21987\n')
@@ -235,7 +244,8 @@ try {
     await bodyReady(sidecarId, /sidecarnewmango21987/)
     await stop(); await start()
     assert.match((await read(sidecarId)).body, /sidecarnewmango21987/)
-    assert.match((await read(audioId)).body, /人工智能/)
+    const persisted = (await read(audioId)).body
+    for (const phrase of SPEECH.phrases) assert.ok(persisted.includes(phrase), `重启后转写缺少「${phrase}」：${persisted}`)
     return { subtitle: (await read(sidecarId)).body, persisted_settings: await request('/api/v1/index/enhancements') }
   })
   await page.goto(base)
@@ -318,7 +328,10 @@ try {
   throw error
 } finally {
   result.finished_at = new Date().toISOString()
+  // 成功时删除本次合成样本；失败时保留现场供复核，路径写入 result.json（与 pdf-timeout 一致）。
+  result.sample_directory = result.verified ? null : temp
   await writeFile(join(evidence, 'result.json'), JSON.stringify(result, null, 2))
   await browser?.close(); await stop()
-  await rm(temp, { recursive: true, force: true })
+  if (result.verified) await rm(temp, { recursive: true, force: true })
+  else console.log(`失败现场已保留：${temp}（复核后由执行者删除）`)
 }
