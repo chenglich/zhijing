@@ -119,6 +119,8 @@ models/            本地模型，Git忽略
 
 团队文档包括：
 
+- [AI 团队交接包](docs/handoff/README.md)：工程交接、详细任务清单、协作及验收约定。
+
 - [docs](docs/)：启动、架构、模型、验收和已知问题。
 - [Linkly复刻设计](Linkly复刻设计/README.md)：产品与技术设计、开发验收切片，以及 REA/Hopper 历史证据记录。
 - [Linkly需求分析](Linkly需求分析/)：逐模块需求、界面截图及数据库结构说明/SQL（仅结构，不含运行数据库）。
